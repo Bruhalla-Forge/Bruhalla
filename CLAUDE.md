@@ -9,13 +9,17 @@ A workspace for building **World of Warcraft addons** for **WoW: Forever** — B
 **Reference material: [docs/RESOURCES.md](docs/RESOURCES.md)** — Blizzard's addon policy, the Midnight combat restrictions, CurseForge's rules, and which API reference to trust for what. Read the relevant section before work that touches it.
 
 **Folder layout:**
-- `<AddonName>/` at the top level — **our own addons**, one folder each, named exactly like its `.toc` (WoW requires folder name = `.toc` name). Today: `MapWise_DaylightSkin/`, a DaylightUI plugin that reskins the MapWise world map.
+- `<AddonName>/` at the top level — **our own addons**, one folder each, named exactly like its `.toc` (WoW requires folder name = `.toc` name). **Each addon is its own GitHub repo, included here as a git submodule** (see **Git**). Today: `MapWise_DaylightSkin/`, a DaylightUI plugin that reskins the MapWise world map.
+- Inside an addon repo, besides the game files: `CurseForge.md` (the CurseForge description text) and `.gitattributes`. Neither ships in the zip.
 - `Custom Map Skin/` — **third-party reference addons** (DaylightUI and its modules, MapWise, DaylightEssentials). **Read-only.** See **Licensing** below before opening anything in it.
-- `<AddonName>.zip` — the release package for CurseForge. `<AddonName>_CurseForge.md` — the CurseForge description text.
+- `<AddonName>.zip` — the release package for CurseForge, at the workspace top level (gitignored).
 - `docs/` — resources and plan docs. Never shipped in a zip.
-- `_ref/` — local reference copies (e.g. Blizzard's UI source). Read-only, gitignored.
+- `_ref/wow-ui-source/` — Blizzard's UI source for Forever, a shallow submodule of `Gethe/wow-ui-source` on its `forever` branch. Read-only. Anything else put in `_ref/` stays local (gitignored).
 
-**Git:** the workspace is the GitHub repo `nickt629/Bruhalla-Forge` (local folder `C:\Bruhalla-Forge`). `.gitignore` keeps `Custom Map Skin/`, `_ref/`, release zips and `.claude/settings.local.json` out of the repo — **never un-ignore them or force-add from them**: the reference addons must not be republished.
+**Git:** the workspace is the GitHub repo `Bruhalla-Forge/Bruhalla` in the **Bruhalla-Forge** organization (local folder `C:\Bruhalla-Forge`). Each of our addons is its own repo in the same organization (e.g. `Bruhalla-Forge/MapWise_DaylightSkin`), linked as a submodule with a relative URL (`../<AddonName>.git`) that follows `main`. `.gitignore` keeps `Custom Map Skin/`, the rest of `_ref/`, release zips and `.claude/settings.local.json` out of the repo — **never un-ignore `Custom Map Skin/` or force-add from it**: the reference addons must not be republished.
+- **Accounts:** git on this PC has two GitHub logins. This workspace and its addon repos use **`nickt629`**, set by putting the username in the remote URL (`https://nickt629@github.com/...`). Keep that form for any new remote here. Nick's other repo uses `nickt62989`. Never remove or change the saved Windows credentials.
+- **Line endings:** each addon repo has `.gitattributes` with `* text=auto eol=lf`, so the files stay LF on every machine. Add the same file to any new addon repo.
+- **New addon:** Nick creates an empty repo in the organization, named exactly like the `.toc`. Claude pushes the addon's first commit to it, then runs `git submodule add -b main ../<AddonName>.git <AddonName>` in the workspace.
 
 ## Commands
 
@@ -23,7 +27,7 @@ There is **no build step, no test suite, and no Lua toolchain installed** (no `l
 
 - **"Verifying a change"** means Nick loads it in game (`/reload`) and reports back; errors come from **BugSack/BugGrabber**, which he pastes into chat. Claude cannot run WoW, so Claude can only say a change is **built**; it is **confirmed** only once Nick says it works in game.
 - Because nothing parses the Lua before the game does, **re-read every edited function for syntax before handing it over**: balanced `end`s, `then`/`do`, commas in table constructors, `local` shadowing, `:` vs `.` method calls, and that every file you add is listed in the `.toc` in the right load order.
-- **Packaging a release:** the zip must contain the addon folder at the top level (`MapWise_DaylightSkin/Core.lua`, not `Core.lua`), with forward-slash entry names, and nothing but the addon's own files (no `.claude/`, no notes, no zips). Check the entry list after zipping.
+- **Packaging a release:** the zip must contain the addon folder at the top level (`MapWise_DaylightSkin/Core.lua`, not `Core.lua`), with forward-slash entry names, and nothing but the addon's own game files: no `.git`, `.gitattributes`, `CurseForge.md`, `.claude/`, notes or zips. Check the entry list after zipping.
 
 ## Licensing — hard rules
 
@@ -113,8 +117,14 @@ There is **no build step, no test suite, and no Lua toolchain installed** (no `l
 - **"Confirmed" has a definition.** Only Nick's in-game report confirms a change. Say "built, not yet tested in game" until then — never "verified" or "working".
 - **Name the file and link it.** When pointing Nick at a file, give a clickable link to its full repo path; don't paste whole files into chat.
 - **Report scope honestly.** If a change grew past what was asked — an extra fix, a new file, a refactor — say so plainly.
-- **Publishing is Nick's.** Claude never uploads to CurseForge or anywhere else, and never posts on his behalf. Claude can prepare the zip, version bump, changelog text and description file.
-- **Claude commits, Nick pushes and merges.** Claude may make local `git commit`s on whatever branch is checked out (they show up in Nick's GitHub Desktop); **only Nick pushes, opens pull requests into `main`, and merges them** — Claude never runs `git push`, never opens or merges a PR, and never amends, rebases, resets, forces, stashes, or creates/switches branches (Nick makes the working branch). Several chats may share this working tree, so **stage explicit paths only** (`git add <file> …` — never `git add -A`, `git add .` or `git commit -a`), commit only files your own chat changed, and ask before committing a file that also carries another chat's uncommitted edits. Before every commit, check `git status` for anything from `Custom Map Skin/` or `_ref/` — it must never be staged. Commit at a finished, handed-over round or when Nick asks — one logical change per commit. Message style: `<AddonName or area>: <what changed>` (e.g. `MapWise_DaylightSkin: live repaint on StyleChanged`), then a short body; note in the body whether the round is confirmed in game yet. Never skip hooks. Afterwards tell Nick the short hash + the file list so he can push.
+- **Publishing is Nick's.** Claude never uploads to CurseForge or anywhere else (pushing to our own GitHub repos, under the git rules below, is the one exception), and never posts on his behalf. Claude can prepare the zip, version bump, changelog text and description file.
+- **Claude commits and pushes; Nick opens and merges PRs.** Claude may commit on whatever branch is checked out and **push it** (approved by Nick 2026-12-10), to the workspace and the addon repos. Push rules:
+  - **Never force-push.** Pull (fetch and fast-forward only) before pushing, so a collaborator's work is never overwritten. If it won't fast-forward, stop and ask Nick.
+  - **Addon first, workspace second.** Push the addon repo's commit before the workspace commit that moves its submodule pointer. Push the workspace with `git push --recurse-submodules=check`, so it refuses if an addon commit isn't on GitHub yet.
+  - **Every addon commit gets a pointer commit.** After committing in an addon, `git add <AddonName>` in the workspace and commit `workspace: bump <AddonName> to <short hash>`.
+  - **On `main` check:** before committing in an addon, confirm it's on a branch (`git rev-parse --abbrev-ref HEAD` is not `HEAD`). If git left it on a bare commit, `git checkout main` in that addon is allowed: this is the one exception to the no-switching rule below. If the bare commit has work not on `main`, stop and ask.
+
+  Claude never opens or merges a PR, and never amends, rebases, resets, forces, stashes, or creates/switches branches (Nick makes the working branch), apart from the exception above. Several chats may share this working tree, so **stage explicit paths only** (`git add <file> …` — never `git add -A`, `git add .` or `git commit -a`), commit only files your own chat changed, and ask before committing a file that also carries another chat's uncommitted edits. Before every commit, check `git status` for anything from `Custom Map Skin/` — it must never be staged. In `_ref/`, only the `_ref/wow-ui-source` submodule pointer may be staged, and only when deliberately moving to a new Forever build (commit `workspace: UI source to <build>`). Commit at a finished, handed-over round or when Nick asks — one logical change per commit. Message style: `<AddonName or area>: <what changed>` (e.g. `MapWise_DaylightSkin: live repaint on StyleChanged`), then a short body; note in the body whether the round is confirmed in game yet. Never skip hooks. Afterwards tell Nick the short hash(es), the file list and what was pushed where.
 
 ## Releases
 

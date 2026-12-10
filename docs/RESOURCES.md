@@ -93,4 +93,10 @@ Not part of the policy, but they decide what an addon *can* do.
 
 ## 6. Blizzard interface source files
 
-**Not set up yet — pending Nick's review of the pick below.** See the session notes / chat for the proposal. Once chosen, record here where the copy lives, which build it is, and how to refresh it.
+- **Where:** `_ref/wow-ui-source/`, a shallow git submodule of [Gethe/wow-ui-source](https://github.com/Gethe/wow-ui-source) on its `forever` branch (set up 2026-12-10). Read-only; never edit it.
+- **Build:** 1.60.1 (71346), commit `733304d`.
+- **API docs:** `_ref/wow-ui-source/Interface/AddOns/Blizzard_APIDocumentationGenerated/`.
+- **Fresh clone of the workspace:** `git clone --recurse-submodules` fetches it, or `git submodule update --init` in an existing clone.
+- **Moving to a new Forever build:** in `_ref/wow-ui-source`, `git fetch --depth 1 origin forever` then `git checkout FETCH_HEAD`. Then in the workspace, `git add _ref/wow-ui-source`, commit `workspace: UI source to <build>`, and update the build line above.
+- **Watch out:** `git submodule add --depth 1 -b forever` fails (a shallow clone only fetches the default `live` branch). Clone with `--single-branch -b forever` first, then add the existing folder.
+- **Backup source:** `ExportInterfaceFiles code` from the client's console.

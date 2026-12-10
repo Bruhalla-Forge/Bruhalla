@@ -2,8 +2,10 @@
 # DaylightEssentials is All Rights Reserved; DaylightUI is source-available, not open source.
 Custom Map Skin/
 
-# Blizzard UI source mirror (reference only, refreshed from upstream)
-_ref/
+# Blizzard UI source: _ref/wow-ui-source is a submodule (Gethe/wow-ui-source, forever).
+# Anything else dropped into _ref/ stays local.
+_ref/*
+!_ref/wow-ui-source
 
 # Release packages: uploaded to CurseForge, rebuilt from source, not stored in git
 *.zip
