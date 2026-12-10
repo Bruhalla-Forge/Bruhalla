@@ -1,6 +1,6 @@
 # Bruhalla Forge
 
-The workshop for **ExGadris**'s World of Warcraft addons for **WoW: Forever**, Blizzard's level-60 flavor (client 1.60.1, `## Interface: 16001`). Forever is built on the modern 12.x client, so the modern API and the Midnight-era combat restrictions apply. It is **not** a Classic client, and Classic addon examples usually don't fit it.
+The shared workshop for the **Bruhalla** guild's World of Warcraft addons, built by the guild's developers for **WoW: Forever**, Blizzard's level-60 flavor (client 1.60.1, `## Interface: 16001`). Forever is built on the modern 12.x client, so the modern API and the Midnight-era combat restrictions apply. It is **not** a Classic client, and Classic addon examples usually don't fit it.
 
 Each addon is **its own GitHub repo** in the [Bruhalla-Forge](https://github.com/Bruhalla-Forge) organization. This repo pulls them in as git submodules, together with the shared docs and rules.
 
@@ -70,4 +70,4 @@ The full rules are in [CLAUDE.md](CLAUDE.md).
 
 ## Licence
 
-Each addon is GPL-3.0 and carries its own `LICENSE` file. Copyright ExGadris.
+Each addon is GPL-3.0 and carries its own `LICENSE` file. Copyright belongs to each addon's authors, as named in that addon's `.toc` and in the GPL notice at the top of its code.
