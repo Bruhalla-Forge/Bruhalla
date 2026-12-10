@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="branding/bruhalla-forge-logo-512.png" alt="Bruhalla Forge logo: a bearded dwarf in a horned helm and sunglasses behind an anvil marked with a B, between two hammers" width="220">
+</p>
+
 # Bruhalla Forge
 
 The shared workshop for the **Bruhalla** guild's World of Warcraft addons, built by the guild's developers for **WoW: Forever**, Blizzard's level-60 flavor (client 1.60.1, `## Interface: 16001`). Forever is built on the modern 12.x client, so the modern API and the Midnight-era combat restrictions apply. It is **not** a Classic client, and Classic addon examples usually don't fit it.
