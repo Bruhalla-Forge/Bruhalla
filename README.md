@@ -10,6 +10,7 @@ Each addon is **its own GitHub repo** in the [Bruhalla-Forge](https://github.com
 |---|---|
 | `<AddonName>/` | One of our addons, as a submodule. The folder name matches the addon's `.toc`. Today: [`MapWise_DaylightSkin`](https://github.com/Bruhalla-Forge/MapWise_DaylightSkin) |
 | `_ref/wow-ui-source/` | Blizzard's UI source for Forever, as a shallow submodule of [Gethe/wow-ui-source](https://github.com/Gethe/wow-ui-source) (`forever` branch). Read-only |
+| `branding/` | The Bruhalla guild logo, and the Bruhalla Forge logo used for the GitHub organization (full size, plus a 512 px PNG) |
 | `docs/RESOURCES.md` | Blizzard's addon policy, the combat restrictions, CurseForge's rules, and which API reference to trust |
 | `CLAUDE.md` | The working rules for this workspace. People should read it too, not just Claude |
 | `.claude/agents/` | Claude Code helper agents |

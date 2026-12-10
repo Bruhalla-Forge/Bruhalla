@@ -21,6 +21,7 @@ A workspace for building **World of Warcraft addons** for **WoW: Forever** — B
 - `Custom Map Skin/` — **third-party reference addons** (DaylightUI and its modules, MapWise, DaylightEssentials). **Read-only.** See **Licensing** below before opening anything in it.
 - `<AddonName>.zip` — the release package for CurseForge, at the workspace top level (gitignored).
 - `docs/` — resources and plan docs. Never shipped in a zip.
+- `branding/` — the Bruhalla guild logo (`bruhalla-guild-logo.webp`) and the Bruhalla Forge logo for the GitHub organization (`bruhalla-forge-logo.webp`, plus `bruhalla-forge-logo-512.png`). Guild art, supplied by Nick. Not addon art: copy one into an addon only if that addon's owner asks.
 - `_ref/wow-ui-source/` — Blizzard's UI source for Forever, a shallow submodule of `Gethe/wow-ui-source` on its `forever` branch. Read-only. Anything else put in `_ref/` stays local (gitignored).
 
 **Git:** the workspace is the GitHub repo `Bruhalla-Forge/Bruhalla` in the **Bruhalla-Forge** organization (on Nick's PC, `C:\Bruhalla-Forge`; other developers clone it wherever they like). Each of our addons is its own repo in the same organization (e.g. `Bruhalla-Forge/MapWise_DaylightSkin`), linked as a submodule with a relative URL (`../<AddonName>.git`) that follows `main`. `.gitignore` keeps `Custom Map Skin/`, the rest of `_ref/`, release zips and `.claude/settings.local.json` out of the repo — **never un-ignore `Custom Map Skin/` or force-add from it**: the reference addons must not be republished.
