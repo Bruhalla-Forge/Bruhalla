@@ -76,3 +76,10 @@ The full rules are in [CLAUDE.md](CLAUDE.md).
 ## Licence
 
 Each addon is GPL-3.0 and carries its own `LICENSE` file. Copyright belongs to each addon's authors, as named in that addon's `.toc` and in the GPL notice at the top of its code.
+
+## Developers
+
+The Bruhalla guild members who build these addons:
+
+- **ExGadris**
+- **Beard**
