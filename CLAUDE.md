@@ -10,7 +10,7 @@ A workspace for building **World of Warcraft addons** for **WoW: Forever** — B
 
 **Folder layout:**
 - `<AddonName>/` at the top level — **our own addons**, one folder each, named exactly like its `.toc` (WoW requires folder name = `.toc` name). **Each addon is its own GitHub repo, included here as a git submodule** (see **Git**). Today: `MapWise_DaylightSkin/`, a DaylightUI plugin that reskins the MapWise world map.
-- Inside an addon repo, besides the game files: `CurseForge.md` (the CurseForge description text) and `.gitattributes`. Neither ships in the zip.
+- Inside an addon repo, besides the game files: `README.md` (its GitHub page, which CurseForge's Source link points to), `CurseForge.md` (the CurseForge description text) and `.gitattributes`. None of them ships in the zip. Keep the README in step with the addon's features and file list.
 - `Custom Map Skin/` — **third-party reference addons** (DaylightUI and its modules, MapWise, DaylightEssentials). **Read-only.** See **Licensing** below before opening anything in it.
 - `<AddonName>.zip` — the release package for CurseForge, at the workspace top level (gitignored).
 - `docs/` — resources and plan docs. Never shipped in a zip.
@@ -27,7 +27,7 @@ There is **no build step, no test suite, and no Lua toolchain installed** (no `l
 
 - **"Verifying a change"** means Nick loads it in game (`/reload`) and reports back; errors come from **BugSack/BugGrabber**, which he pastes into chat. Claude cannot run WoW, so Claude can only say a change is **built**; it is **confirmed** only once Nick says it works in game.
 - Because nothing parses the Lua before the game does, **re-read every edited function for syntax before handing it over**: balanced `end`s, `then`/`do`, commas in table constructors, `local` shadowing, `:` vs `.` method calls, and that every file you add is listed in the `.toc` in the right load order.
-- **Packaging a release:** the zip must contain the addon folder at the top level (`MapWise_DaylightSkin/Core.lua`, not `Core.lua`), with forward-slash entry names, and nothing but the addon's own game files: no `.git`, `.gitattributes`, `CurseForge.md`, `.claude/`, notes or zips. Check the entry list after zipping.
+- **Packaging a release:** the zip must contain the addon folder at the top level (`MapWise_DaylightSkin/Core.lua`, not `Core.lua`), with forward-slash entry names, and nothing but the addon's own game files: no `.git`, `.gitattributes`, `README.md`, `CurseForge.md`, `.claude/`, notes or zips. Check the entry list after zipping.
 
 ## Licensing — hard rules
 
