@@ -1,0 +1,19 @@
+# Third-party reference addons: never republish them.
+# DaylightEssentials is All Rights Reserved; DaylightUI is source-available, not open source.
+Custom Map Skin/
+
+# Blizzard UI source mirror (reference only, refreshed from upstream)
+_ref/
+
+# Release packages: uploaded to CurseForge, rebuilt from source, not stored in git
+*.zip
+
+# Claude Code per-machine settings
+.claude/settings.local.json
+
+# OS and editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
