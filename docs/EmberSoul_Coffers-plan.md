@@ -86,7 +86,8 @@ Files added in a later chunk are appended to the `.toc` at the right place when 
 **Theme tokens (Theme.lua).** `ns.Theme.tokens`:
 - Colours: `accentA`, `accentB`, `action`, `actionHi`, `bg`, `bgAlpha`, `panel`, `row`, `rowHover`, `border`, `text`, `textDim`, `good`, `warn`, `bad`, `gold`, `silver`, `copper`.
 - **Brand defaults** come from Nick's EmberSoul UI brand kit (`guidelines/tokens.json`), converted to 0–1 channels in `Theme.lua`: background `#100C14`, panel `#1B1422`, raised `#271C30`, border `#49334F`, ember `#F36A24` and ember bright `#FFB54A` (action buttons, warnings), soul `#9461C2` and soul dark `#583577` (highlights), text `#F3E5D8`, muted `#B6A5BC`, success `#65B88A`, danger `#E65B59`. The kit's guide applies: glow only on selected states and branding, borders and labels as well as colour for status, class colours kept, nothing that resembles DaylightUI.
-- Look: `gradStrength`, `gradDir`, `corner` (sharp / soft / round), `font`, `fontSize`, `scale`.
+- Look: `gradStrength`, `gradDir`, `corner` (sharp / soft / round), `fontHead` (Cinzel), `fontBody` (Inter), `fontSize`, `fontFlags`, `scale`.
+- **Fonts are tokens like the colours** (Nick, 2026-12-10), so EmberSoul UI, or any other UI addon, can swap them through `EmberSoulCoffersAPI.Theme.SetOverride`. Every font string is set through one helper that falls back to the game font if a font file fails to load. Cinzel and Inter ship as variable fonts; whether the game draws them at the right weight is tested in chunk 1 (T32).
 - Motion: `fadeIn`, `fadeOut`, `slideDist`, `slideTime`. Off = 0. Subtle ≈ 0.12 s / 4 px. Full ≈ 0.18 s fade, 10 px over 0.22 s.
 
 **Colour schemes.** Picked in Welcome and on Appearance. Every scheme keeps the plum surfaces and ivory text. **EmberSoul:** highlights soul purple, action buttons ember, the window's top edge ember into soul. **Class colour:** the highlight becomes the logged-in character's class colour (`C_ClassColor.GetClassColor` with `UnitClass` classFile), and the top edge runs class colour into soul; action buttons stay ember unless the player picks class-coloured buttons. Text on a coloured button is dark or ivory, chosen by the colour's brightness, so Priest white and Rogue yellow stay readable. **Custom:** starts from EmberSoul with the player's own two stops. Headings use Cinzel, the body uses Inter. `Texture:SetGradient` takes two `CreateColor` stops, horizontal or vertical only. Widgets read tokens at paint time and repaint on `ThemeChanged`. Layers apply in order: look profile, suite override, skin override. `ns.Theme.SetOverride(source, tbl)` / `ClearOverride(source)` let the suite or a later DaylightUI skin restyle without patching. Fades and slides use AnimationGroup Alpha / Translation, with the end state set in `OnFinished`.
@@ -438,6 +439,7 @@ Three chunks. Each one is a whole, finished area, built in one go and handed ove
 | T29 | 3 | `PLAYER_MONEY` order vs quest, loot, merchant, mail, taxi and trainer events. | A 0.5 s context window after each event, else Other. |
 | T30 | 3 | Loot chat or `GetLootSlotInfo` values secret in combat? | Loot context from the loot window only. |
 | T31 | 3 | Legacy mail, loot and repair signatures match the call sites. | Type checks per return. |
+| T32 | 1 | Cinzel and Inter (variable TTFs) load with `SetFont` and render at the expected weight; emblem PNG and TGA both load. | Game font via the fallback; PNG only. |
 
 ## 10. Risks
 
@@ -462,7 +464,7 @@ Three chunks. Each one is a whole, finished area, built in one go and handed ove
 Nick accepted every recommended default below on 2026-12-10. Build to the recommendation in each item.
 
 1. **Short slash alias.** Recommended: `/cof`.
-2. **Public API global** `EmberSoulCoffersAPI` (theme get / override, read-only usual price, signals) for the suite and the DaylightUI skin. Recommended: yes, one table with a documented, stable surface. It is the only way another addon can restyle us without patching.
+2. **Public API global** (for now it is used alongside Nick's own EmberSoul UI; compatibility patches for other people's UIs may come later, so it stays general, not EmberSoul-only) `EmberSoulCoffersAPI` (theme get / override, read-only usual price, signals) for the suite and the DaylightUI skin. Recommended: yes, one table with a documented, stable surface. It is the only way another addon can restyle us without patching.
 3. **Gradient direction.** `SetGradient` only does horizontal or vertical. Recommended: 4 directions (→ ← ↓ ↑) instead of a free angle.
 4. **Font.** Following the brand kit: Cinzel for headings and Inter for everything else, both shipped with their OFL licence files, with "Game font" as an option. (Updated 2026-12-10 for the brand kit.)
 11. **Default colour scheme.** First run asks (Nick, 2026-12-10). The option selected when it opens is EmberSoul.
