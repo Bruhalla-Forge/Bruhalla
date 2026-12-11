@@ -10,7 +10,7 @@ _ref/*
 # Release packages: uploaded to CurseForge, rebuilt from source, not stored in git
 *.zip
 
-# Test builds: a zip of the addon at the end of every chunk, for in-game testing
+# Test builds: a copy of the addon at the end of every chunk, for in-game testing
 builds/
 
 # Claude Code per-machine settings
