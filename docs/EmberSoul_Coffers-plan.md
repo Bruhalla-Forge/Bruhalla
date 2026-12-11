@@ -25,10 +25,10 @@ EmberSoul Coffers is an all-in-one gold addon for WoW: Forever 1.60.1 (`## Inter
 | **ProfessionWindow** | A compact Coffers window where the game's profession window would open. "Full window" jumps to Crafting. Same filters and Create all / One at a time. "Moving or Escape stops it." |
 | **Ledger** | Everything / Earned / Spent. Character chips. 14-day bars. Earned-from and spent-on totals, including Travel and Training. Entry table. Copy as text. A "Balanced" check against real gold. |
 | **Insights** | Per-item price history (lowest, usual, listed) with hover. At a glance: usual, week trend, range, swings. "You:" line. Day-of-week pattern. Best earners over 30 days. Storage-use estimate. |
-| **Appearance** | Look profile per character. Accent: class colour, 10 presets, or a custom 2-stop gradient. Gradient strength, background opacity, corners, motion (Off / Subtle / Full, plus Replay), font size, window scale. Live preview. Import / Share / Reset. |
+| **Appearance** | Look profile per character. Colour scheme: EmberSoul (the brand theme), class colour (with Ember or class-coloured action buttons), or custom colours. Gradient strength, background opacity, corners, motion (Off / Subtle / Full, plus Replay), font size, window scale. Live preview. Import / Share / Reset. |
 | **Tooltip** | Usual price, lowest now, ~sells per day, used in N of your recipes, you own (and where), scan age. Lines chosen in Settings. |
 | **Mailbox** | Helper panel beside the game's mail window: letters, gold waiting, groups (auction sales, bought, expired, from players, COD skipped). **Collect next** / **Gold next**, one letter per press (see §11 decision 8). Progress. Stops when bags are full. |
-| **Welcome** | Three steps: look, who runs the AH window, your market. Then a "press Full scan" hint. |
+| **Welcome** | Three steps: colour scheme (EmberSoul, my class colour, or make my own; the setup window recolours live as you pick; use it on all characters or just this one; with class colour, Ember or class-coloured buttons), who runs the AH window, your market. Then a "press Full scan" hint. |
 
 **Out of scope for v1, or later:**
 - The DaylightUI compatibility skin. A separate addon, using our theme API (§4).
@@ -59,7 +59,7 @@ EmberSoul Coffers is an all-in-one gold addon for WoW: Forever 1.60.1 (`## Inter
 
 Files added in a later chunk are appended to the `.toc` at the right place when that chunk is built.
 
-**Shipped game files:** the Lua above, `Bindings.xml`, `Media/` (logo, masks; the Inter font and its `OFL.txt`, per §11 decision 4), and `LICENSE` (GPL-3.0). A GPL notice heads `Core.lua`.
+**Shipped game files:** the Lua above, `Bindings.xml`, `Media/` (the emblem and logo from Nick's EmberSoul brand kit as TGA/PNG, masks; the Cinzel and Inter fonts with their `OFL.txt` files, per §11 decision 4), and `LICENSE` (GPL-3.0). A GPL notice heads `Core.lua`.
 
 **Repo files that do not ship:** `README.md` (starts with the logo, centred, linked to `Media/logo.png` at its own size or smaller, with alt text), `CurseForge.md`, `.gitattributes` (`* text=auto eol=lf`).
 
@@ -84,11 +84,12 @@ Files added in a later chunk are appended to the `.toc` at the right place when 
 **Secret guard.** `ns.IsSecret(v)` calls `issecretvalue(v)` directly (V, FrameScriptDocumentation.lua:287). No fallback that silently passes values through.
 
 **Theme tokens (Theme.lua).** `ns.Theme.tokens`:
-- Colours: `accentA`, `accentB`, `bg`, `bgAlpha`, `panel`, `row`, `rowHover`, `border`, `text`, `textDim`, `good`, `warn`, `bad`, `gold`, `silver`, `copper`.
+- Colours: `accentA`, `accentB`, `action`, `actionHi`, `bg`, `bgAlpha`, `panel`, `row`, `rowHover`, `border`, `text`, `textDim`, `good`, `warn`, `bad`, `gold`, `silver`, `copper`.
+- **Brand defaults** come from Nick's EmberSoul UI brand kit (`guidelines/tokens.json`), converted to 0–1 channels in `Theme.lua`: background `#100C14`, panel `#1B1422`, raised `#271C30`, border `#49334F`, ember `#F36A24` and ember bright `#FFB54A` (action buttons, warnings), soul `#9461C2` and soul dark `#583577` (highlights), text `#F3E5D8`, muted `#B6A5BC`, success `#65B88A`, danger `#E65B59`. The kit's guide applies: glow only on selected states and branding, borders and labels as well as colour for status, class colours kept, nothing that resembles DaylightUI.
 - Look: `gradStrength`, `gradDir`, `corner` (sharp / soft / round), `font`, `fontSize`, `scale`.
 - Motion: `fadeIn`, `fadeOut`, `slideDist`, `slideTime`. Off = 0. Subtle ≈ 0.12 s / 4 px. Full ≈ 0.18 s fade, 10 px over 0.22 s.
 
-The accent defaults to the class colour (`C_ClassColor.GetClassColor` with `UnitClass` classFile) and a darker second stop. There are 10 presets, or custom stops. `Texture:SetGradient` takes two `CreateColor` stops, horizontal or vertical only. Widgets read tokens at paint time and repaint on `ThemeChanged`. Layers apply in order: look profile, suite override, skin override. `ns.Theme.SetOverride(source, tbl)` / `ClearOverride(source)` let the suite or a later DaylightUI skin restyle without patching. Fades and slides use AnimationGroup Alpha / Translation, with the end state set in `OnFinished`.
+**Colour schemes.** Picked in Welcome and on Appearance. Every scheme keeps the plum surfaces and ivory text. **EmberSoul:** highlights soul purple, action buttons ember, the window's top edge ember into soul. **Class colour:** the highlight becomes the logged-in character's class colour (`C_ClassColor.GetClassColor` with `UnitClass` classFile), and the top edge runs class colour into soul; action buttons stay ember unless the player picks class-coloured buttons. Text on a coloured button is dark or ivory, chosen by the colour's brightness, so Priest white and Rogue yellow stay readable. **Custom:** starts from EmberSoul with the player's own two stops. Headings use Cinzel, the body uses Inter. `Texture:SetGradient` takes two `CreateColor` stops, horizontal or vertical only. Widgets read tokens at paint time and repaint on `ThemeChanged`. Layers apply in order: look profile, suite override, skin override. `ns.Theme.SetOverride(source, tbl)` / `ClearOverride(source)` let the suite or a later DaylightUI skin restyle without patching. Fades and slides use AnimationGroup Alpha / Translation, with the end state set in `OnFinished`.
 
 **Fail-safe** (the idea of our own `MapWise_DaylightSkin/Core.lua`):
 - **Everything runs through `ns.Guard`**: event and signal handlers, `OnClick` / `OnUpdate` / `OnShow` scripts, `hooksecurefunc` callbacks, the tooltip post-call and every `C_Timer` callback. `ns.Guard` uses `pcall`.
@@ -144,7 +145,7 @@ EmberSoulCoffersDB = {
     ahCutPct = 5, ahCutMeasured = false,           -- until T28
     window = { point = "CENTER", x = 0, y = 0, page = "overview" },
   },
-  looks = { Default = { accent = "class", preset = "ember", a = {1,.5,.1}, b = {.9,.1,.3},
+  looks = { Default = { scheme = "embersoul", buttons = "ember", a = {.95,.42,.14}, b = {.58,.38,.76},
             dir = "HORIZONTAL", strength = 60, opacity = 95, corner = "soft",
             motion = "full", fontSize = 13, scale = 1 } },
   lookByChar = { [charKey] = "Default" },
@@ -310,8 +311,8 @@ Three chunks. Each one is a whole, finished area, built in one go and handed ove
 **Builds:**
 - **Core:** ns, event hub, signals, `ns.Print`, `ns.Guard` and fail-safe, `ns.IsSecret`, combat queue, slash commands, probe, compartment entry.
 - **Data:** saved variables, defaults, migration, read-only mode, pruning, keys.
-- **Welcome:** look (presets and class accent), who runs the AH window, your market (with Change). No prices or ledger are written before it is done.
-- **Theme:** class accent, presets, custom stops, motion tokens, override API.
+- **Welcome:** colour scheme (EmberSoul / my class colour / make my own, live recolour, all characters or just this one, Ember or class buttons), who runs the AH window, your market (with Change). No prices or ledger are written before it is done.
+- **Theme:** the brand tokens, the three colour schemes, custom stops, motion tokens, override API. The kit's emblem TGA tested in the title bar and AddOns list.
 - **Window:** nav, status bar, saved position, Escape, fades. Widgets and line charts.
 - **Inventory:** bag and bank snapshots.
 - **Prices:** capture from any browse, search or scan result; usual price; ~sells per day. Cost basis from AH buys.
@@ -326,9 +327,9 @@ Three chunks. Each one is a whole, finished area, built in one go and handed ove
 **Tests:** T1-T15.
 
 **What to try in game:**
-1. Delete the saved variables and log in. Welcome runs; pick a look, the AH owner and a market. The market shows in the sidebar.
+1. Delete the saved variables and log in. Welcome runs; try each colour scheme and watch the setup window recolour, then pick one, the AH owner and a market. The market shows in the sidebar.
 2. `/reload` with nothing open: no errors. The compartment entry, `/coffers` and the key toggle the window. Escape closes it. Position is kept.
-3. Log in on a second class: accent, gradient and corners look right. Try one preset and one custom gradient.
+3. Log in on a second class: with "My class colour" the highlight follows the class and buttons stay ember (then try class buttons); with EmberSoul nothing changes. Check the emblem is sharp in the title bar and the AddOns list.
 4. `/coffers probe`. Paste the output.
 5. Visit an auctioneer. Our window opens; Blizzard's is invisible and unclickable. Open the character pane and spellbook, press Escape, walk away. The AH closes cleanly with nothing stuck.
 6. Full scan: progress, item count, next-scan timer. Try again at once, and after 15 min. Then `/reload` and note the time (T13).
@@ -398,7 +399,7 @@ Three chunks. Each one is a whole, finished area, built in one go and handed ove
 4. Log out, play an alt, come back: Balanced still holds.
 5. Overview and Ledger for All and each character, ranges 7D-All. Every Best moves card.
 6. Insights for 3 items: hover, read the pattern line.
-7. Every preset, a custom gradient, each motion level, every corner, scale 80-130%. Different looks on two characters; share one and import on a third.
+7. Every colour scheme on several classes (include Priest and Rogue for contrast), a custom gradient, each motion level, every corner, scale 80-130%. Different looks on two characters; share one and import on a third.
 8. Every page on a new character (no data) and with full data.
 9. Final `/reload` and login timing. Paste any BugSack errors.
 
@@ -463,7 +464,8 @@ Nick accepted every recommended default below on 2026-12-10. Build to the recomm
 1. **Short slash alias.** Recommended: `/cof`.
 2. **Public API global** `EmberSoulCoffersAPI` (theme get / override, read-only usual price, signals) for the suite and the DaylightUI skin. Recommended: yes, one table with a documented, stable surface. It is the only way another addon can restyle us without patching.
 3. **Gradient direction.** `SetGradient` only does horizontal or vertical. Recommended: 4 directions (→ ← ↓ ↑) instead of a free angle.
-4. **Font.** The mockup uses Inter. Recommended: ship Inter with its OFL licence file, with "Game font" as an option.
+4. **Font.** Following the brand kit: Cinzel for headings and Inter for everything else, both shipped with their OFL licence files, with "Game font" as an option. (Updated 2026-12-10 for the brand kit.)
+11. **Default colour scheme.** First run asks (Nick, 2026-12-10). The option selected when it opens is EmberSoul.
 5. **What a failure turns off.** The house pattern turns the whole addon off. Recommended: keep the house pattern. Alternative (a deviation from CLAUDE.md): only the failing module turns off, so the ledger keeps recording. Either way both host windows are always handed back first.
 6. **Default owner** with nothing else installed. Recommended: EmberSoul Coffers for the AH and professions. With DaylightUI's module on, ask in Welcome.
 7. **History retention.** Recommended: 90 days daily, then weekly for 2 years.
