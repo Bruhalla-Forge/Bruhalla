@@ -7,3 +7,7 @@
 	url = https://github.com/Gethe/wow-ui-source.git
 	branch = forever
 	shallow = true
+[submodule "EmberSoul_Coffers"]
+	path = EmberSoul_Coffers
+	url = ../EmberSoul_Coffers.git
+	branch = main
