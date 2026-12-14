@@ -388,6 +388,14 @@ Three chunks. Each one is a whole, finished area, built in one go and handed ove
 - **Mailbox helper:** Collect next / Gold next, one letter per press, skipping COD, GM and failed items, stopping when bags are full. Mail waiting per character. My auctions' "Collect from mailbox" link and expired-from-mail reposting switch on.
 - **Real AH cut** measured from invoices (sets `ahCutMeasured`).
 - **Ledger page, Insights** (history, at a glance, You line, day-of-week, best earners, storage estimate) and **Overview** with all cards.
+- **Tooltip advisor** (Nick, 2026-12-14; see decision 14). New tooltip lines, each on by default and each switchable in Settings > Tooltip lines:
+  - **Suggestion**: one line with a short reason. *Vendor this*, *Sell on the AH*, *Disenchant* (only when this character or an alt has Enchanting high enough), *Keep for crafting* (used in your recipes), or *Hold* (the AH price is well below usual right now).
+  - **Vendor price**: what a vendor pays for one and for your stack, plus the vendor's buy price when a merchant we have seen sells it.
+  - **Disenchant value**: the expected value of what it disenchants into at usual AH prices, and the Enchanting skill needed.
+  - **Deposit and stack size**: the 24-hour deposit for one and for your stack, and the item's stack size.
+  - **Sell or vendor**: Sell on the AH only when it beats the vendor by the player's margin, set as a percentage (default 20%) or a fixed amount. That is after the AH cut and the deposit you'd lose if it doesn't sell, and only when it actually sells (~sells per day). Otherwise Vendor.
+  - **Disenchant outcomes** come from our own table, by item quality, item level and type (armour or weapon): dust, essences and shards with their chances. It is written fresh from the game's known rules, not copied from another addon, and checked in game (T33). Values use the usual AH price of each material.
+  - Never shown for soulbound items where it doesn't apply (no AH suggestion for bound items; vendor and disenchant still apply). Nothing is read in combat if it could be secret (T9).
 - **Appearance page:** every control, live preview, Replay. Look profiles per character with copy and reset. Import / Share: a plain-text string from our own short serializer, version-tagged and validated.
 - **Release prep:** theme API in the README, version bump, player-facing changelog, `CurseForge.md`. Zip at the workspace top level with `EmberSoul_Coffers/` inside, forward-slash names, game files only (no `.git`, `.gitattributes`, `README.md`, `CurseForge.md`); check the entry list.
 
@@ -439,6 +447,9 @@ Three chunks. Each one is a whole, finished area, built in one go and handed ove
 | T29 | 3 | `PLAYER_MONEY` order vs quest, loot, merchant, mail, taxi and trainer events. | A 0.5 s context window after each event, else Other. |
 | T30 | 3 | Loot chat or `GetLootSlotInfo` values secret in combat? | Loot context from the loot window only. |
 | T31 | 3 | Legacy mail, loot and repair signatures match the call sites. | Type checks per return. |
+| T33 | 3 | Disenchant outcomes on Forever match our table (a few greens and blues at different levels; one weapon, one armour). | Mark the line "estimated" and correct the table from results. |
+| T34 | 3 | Enchanting skill and which characters can disenchant an item (`GetProfessionInfo`, saved skill per character). | Suggest disenchant from the saved skill only, refreshed when the profession is read. |
+| T35 | 3 | Vendor buy prices seen at merchants (`GetMerchantItemInfo`) for the "sold by" line. | Show only vendor sell price. |
 | T32 | 1 | Cinzel and Inter (variable TTFs) load with `SetFont` and render at the expected weight; emblem PNG and TGA both load. | Game font via the fallback; PNG only. |
 
 ## 10. Risks
@@ -475,6 +486,9 @@ Nick accepted every recommended default below on 2026-12-10. Build to the recomm
 9. **Label changes from the mockup.** "Start posting" becomes Post next, "Repost expired" becomes Repost next expired, "Buy all on the AH" becomes "Shop at the AH" (opens the list; each buy is a press). Recommended: accept.
 10. **AH cut before it is measured.** Recommended: 5%, labelled "estimated" until chunk 3 measures it.
 12. **Settings live in our window** (Nick, 2026-12-10, after testing chunk 1). A Settings page in the window nav; the title-bar gear, the AddOns-menu right-click and `/coffers settings` open it. The Options > AddOns entry stays as a short card with an "Open settings" button. The panel builds into any parent frame, and `EmberSoulCoffersAPI.Settings` (BuildInto, SetOpener, HideBlizzardEntry) lets a UI suite host it. Look controls move to the Appearance page in chunk 3.
+14. **Tooltip advisor** (Nick, 2026-12-14). Suggestion, vendor price, disenchant value, and deposit and stack-size lines, all on by default and each switchable in Settings. Disenchant is suggested only when one of the player's characters can disenchant it. Sell-or-vendor uses a margin the player sets as a percentage or a fixed amount (default 20%), after the cut and the risked deposit, and only for items that sell.
+15. **Sell rules reach** (Nick, 2026-12-11, built in 0.2.1). An item's own rule, else its item type's rule, else a default rule; all changeable in Settings and from Sell.
+16. **Reading professions** (in game, 2026-12-14). `OpenTradeSkill` works only from a hardware event, so recipes are read out of sight when the player clicks into Crafting or presses Read my professions, one profession per press, with a visible "Reading" note. It also works beside the auction house when the frame fits.
 13. **Rounded corners** (Nick, 2026-12-10). Shapes are drawn from our own corner art in `Media/Shapes` (made fresh, not brand art), with Sharp / Soft / Round radius tokens a UI addon can override. Square corners are no longer an accepted fallback.
 
 <!-- skipped: (1) Issue on profession cites: kept citations to the base Blizzard_ProfessionsFrame.lua (PF) where Camelot does not override, because Blizzard_Professions.toc:20 loads that file unconditionally on Forever; only the XML is Camelot-only. (2) Issue on CraftRecipe arity: TSD:76-90 shows numCasts defaults to 1 and every later argument is nilable, so CraftRecipe(id, n) is verified; adopted only the skillLineID vs spellID split and the spell-cast route. (3) Issue on ns.IsSecret falling back to false if issecretvalue is absent: rejected, issecretvalue is in the generated docs (FrameScriptDocumentation.lua:287), and a silent fallback would pass secrets through. (4) Issue on making the side-panel fallback the default before T2/T18: rejected, it is not in the approved mockup; failures now stop and go to Nick instead. (5) Paced mail chain gated on a test: not kept as a v1 path; offered as decision 8 instead. -->
