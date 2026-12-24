@@ -1,6 +1,6 @@
 # EmberSoul Coffers (DaylightUI Plugin): plan
 
-Owner: Nick (CurseForge **ExGadris**). Written 2026-12-24. Status: **approved by Nick 2026-12-24, with all five recommended decisions (§13).** Step 0, the test addon, is built and waiting for his in-game report. The plugin itself isn't started.
+Owner: Nick (CurseForge **ExGadris**). Written 2026-12-24. Status: **approved by Nick 2026-12-24, with all five recommended decisions (§13).** Step 0, the test addon: tests 1, 3 and 4 passed in game; 2 and 5 aren't reported yet. Chunk 1 (0.1.0) is built and tested offline only; it waits for his in-game report. §14 lists where it differs from this plan.
 
 Based on DaylightUI **3.0.5** (plugin API **1.32**, the copy in `current daylight ui/`) and our own EmberSoul Coffers **0.3.1**. Everything about how the two fit together was read from code. **None of it has been run in game yet.**
 
@@ -138,7 +138,14 @@ The same list appears in three places: the profession panel, the auction house t
 
 DaylightUI's ledger covers **mail and auctions only**, and shows only at a mailbox. Ours covers everything: loot, vendor sales and purchases, repairs, quests, trades, travel, training, mail, auctions, deposits, postage, and gold that changed while the addon was off.
 
-**The Coffers window** opens from `/coffers`, the info bar text or a key:
+**Ways to open the Coffers window** (asked for by Nick, 2026-12-24). Each button has its own switch in the options:
+
+- A **minimap button**. DaylightUI's minimap drawer collects it when the drawer is on.
+- A **coin icon in the auction window's header**, next to the close button. Not a sixth tab: five tabs leave only 147 px free.
+- A **coin icon in the bag window's icon row**. Internal, so it switches off alone if an update breaks it.
+- The info bar text, a key binding and `/coffers`.
+
+**The Coffers window:**
 
 | Tab | Shows |
 |---|---|
@@ -204,7 +211,7 @@ If one fails, only that part changes: a side window instead of tabs, or an item 
 
 *What to try:* first load with the old addon on, then off. A rule with a floor on one item and on an item type; a held item; a typed price over a rule; duration per rule; posting a run. The Shopping tab: Search all, Buy next for a stack and for gear, and the countdown. Deals only. An undercut alert from an alt. Repost an expired auction. The profession panel on several professions, an enchant, and with the auction house open. Tooltips in both DaylightUI styles, in combat, and with DaylightUI's tooltips off. Each "missing" case in §10. `/reload` throughout.
 
-**Chunk 2: the Coffers window and gold tracking.** Everything in §7, What to make and the info bar text, then release preparation (README, CurseForge text, version). Pushing and publishing happen only when Nick says so.
+**Chunk 2: the Coffers window and gold tracking.** Everything in §7 including every way to open the window, What to make and the info bar text, then release preparation (README, CurseForge text, version). Pushing and publishing happen only when Nick says so.
 
 *What to try:* one of every gold source, including auto-repair, COD, sending gold, an outbid refund and logging out and in. Every tab with all characters and one. Charts, ranges, filters, copy as text. What to make against a hand-worked recipe. DaylightUI accent, font and scale changes with the window open. Saved data size.
 
@@ -225,3 +232,19 @@ If one fails, only that part changes: a side window instead of tabs, or an item 
 3. **Button beside the materials too?** The docked panel is the safe way. A second button right by DaylightUI's Materials list is possible, but relies on an internal. Recommended: leave it out, and decide after using the panel.
 4. **Keep your DaylightUI copy out of git.** `current daylight ui/` isn't ignored by git, and DaylightUI's licence doesn't allow re-uploading it. Recommended: add it to `.gitignore` next to `Custom Map Skin/`.
 5. **Point `CLAUDE.md` at the new copy.** It calls the old 2.8.2 copy authoritative. Recommended: change it to `current daylight ui/` (API 1.32).
+
+## 14. Where chunk 1 differs from the plan
+
+Choices made while building. Nick can overrule any of them.
+
+- **A price floor beats everything**, also when your own auction is already the cheapest (§4.2 let DaylightUI's price stand).
+- **The Rules tab stays** when selling rules are switched off, because the Expired list lives there.
+- **Price history length is one setting for the whole account**, not per DaylightUI profile (§9), so one character's shorter setting can't delete history that all of them share.
+- **Old vendor prices aren't copied.** They include limited-stock items. Vendors are learned again by visiting them.
+- **The data copy repeats** at each login while the old addon is still on, and closes at the first run with it off.
+- **The market is asked for by a chat line** and set with `/coffers market` or in the options, per character.
+- **Old rules on items and item types stay active** after the copy. The old plain *Match the market* default isn't carried over.
+- **Repost skips an item** until the mailbox was opened after its auction ended, so stock that never expired isn't posted. Each Expired line has an x to remove it.
+- **No automatic price searches** while the game's own auction window is in use.
+- **Shopping tab** on or off needs a `/reload`.
+- **Crafting a listed recipe** takes one off its count. An item added by hand means "buy this many more".
