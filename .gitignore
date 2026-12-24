@@ -1,6 +1,7 @@
 # Third-party reference addons: never republish them.
 # DaylightEssentials is All Rights Reserved; DaylightUI is source-available, not open source.
 Custom Map Skin/
+current daylight ui/
 
 # Blizzard UI source: _ref/wow-ui-source is a submodule (Gethe/wow-ui-source, forever).
 # Anything else dropped into _ref/ stays local.
