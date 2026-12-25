@@ -249,7 +249,7 @@ Choices made while building. Nick can overrule any of them.
 - **Shopping tab** on or off needs a `/reload`.
 - **Crafting a listed recipe** takes one off its count. An item added by hand means "buy this many more".
 
-## 15. Chunk 3: the full Ledger (version 0.3.0, waiting for Nick's go-ahead)
+## 15. Chunk 3: the full Ledger (version 0.3.0, approved by Nick on 2026-12-25)
 
 Asked for after trying 0.2.0 in game. The views, extras, savings goal and entry editing were picked by Nick on 2026-12-25. The archive answers his questions about the limit. One chunk, one checklist.
 
@@ -282,6 +282,11 @@ Buttons at the top of the Ledger: **List, Graph, Days, Items, Characters**. The 
 - **How far back:** 3 months, 6 months, 1 year, 2 years or forever. Default **1 year**. Totals by day are always kept for good.
 - **Raising the limit** takes the newest archived entries back out, up to the new limit, and they then load as normal. **Lowering it** archives the extra ones. Neither loses anything.
 - If the game can't pack or unpack something, those entries stay as they are and the page says so. Nothing is deleted because of a fault.
+
+### Decided after the review (Nick, 2026-12-25)
+
+- **A limit for the whole account:** all characters together keep up to 60,000 entries. Past that, the oldest entries of the characters you aren't playing are archived first. The game loads the saved file as one piece of Lua, which can't hold more than 262,143 different values, and every entry has a time of its own. Archived entries are 1,000 to a text, so they hardly count, and loading them never puts them back into the file.
+- **The savings goal for all characters** counts the characters on the auction house it was set on, wherever you look at it. Picking who saves again in its box moves it to the one you're on.
 
 ### Built on
 
