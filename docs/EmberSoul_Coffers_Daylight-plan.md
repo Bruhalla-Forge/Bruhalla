@@ -248,3 +248,45 @@ Choices made while building. Nick can overrule any of them.
 - **No automatic price searches** while the game's own auction window is in use.
 - **Shopping tab** on or off needs a `/reload`.
 - **Crafting a listed recipe** takes one off its count. An item added by hand means "buy this many more".
+
+## 15. Chunk 3: the full Ledger (version 0.3.0, waiting for Nick's go-ahead)
+
+Asked for after trying 0.2.0 in game. The views, extras, savings goal and entry editing were picked by Nick on 2026-12-25. The archive answers his questions about the limit. One chunk, one checklist.
+
+### Views
+
+Buttons at the top of the Ledger: **List, Graph, Days, Items, Characters**. The range, the character choice (whole account or one) and the source filter apply to all of them.
+
+- **List:** today's page. **Fix:** with "Only: Auction sales" on, the bars and the earned and spent line still counted everything. They will follow the filter.
+- **Graph:** one large chart, either earned and spent or gold over time, by day, week or month. A click on a bar opens those days in the List.
+- **Days:** one line per day, week or month with earned, spent, net and the biggest source. A click opens its entries.
+- **Items:** starts empty. You add the items you want to follow, with a search box, a Shift-click, or a right-click on an entry. Each shows how many were bought and sold, earned, spent and the difference. Adding one counts its past entries too, the archive included, and from then on its totals are kept for good.
+- **Characters:** one line for each, with gold on hand, earned, spent and net.
+
+### Extras
+
+- **Search** by item, player, quest or note, and a **smallest amount** to hide small entries. Totals always count everything, and a line says how many entries are hidden.
+- **Group small loot:** loot from the same hour and zone is one line that opens up. On by default, with a switch.
+- **Zones:** new entries save their zone. The totals on the right switch between Sources and Zones. Older entries have none and count as "Not recorded".
+- **Gold per hour** for this session. A `/reload` doesn't restart it, a new login does.
+- **Compared with before:** this range against the one just before it, shown only when the ledger covers both.
+- **Fix or note an entry:** right-click to move it to another source or add a note. The day's totals follow. The amount can't be changed, so the ledger still adds up to your real gold.
+- **Savings goal,** on the Overview: an amount, a name, and one character or the whole account. It shows how far along you are and about how many days are left, going by the last 14 days.
+
+### How many entries are kept
+
+- **The limit** is per character, 1,000 to 50,000, default **10,000**. It sits in the options next to the price history.
+- **Past the limit, entries are archived, not dropped.** They are packed 1,000 at a time into one short text. In a test with made-up entries that came to about 10 bytes each, so a year at 300 a day is about 1 MB for each character.
+- **Packed entries don't slow your character down the way kept ones do.** They stay packed until you ask, so the game only reads a few long texts at login.
+- **Load older** at the end of the List opens the newest 5,000 archived entries, and again for the next 5,000. They are let go when you close the window, so it's a fresh choice every time. Loaded entries can be read, searched and copied, not changed.
+- **How far back:** 3 months, 6 months, 1 year, 2 years or forever. Default **1 year**. Totals by day are always kept for good.
+- **Raising the limit** takes the newest archived entries back out, up to the new limit, and they then load as normal. **Lowering it** archives the extra ones. Neither loses anything.
+- If the game can't pack or unpack something, those entries stay as they are and the page says so. Nothing is deleted because of a fault.
+
+### Built on
+
+`C_EncodingUtil` (`SerializeCBOR`, `CompressString`, `EncodeBase64` and back), in Blizzard's docs for this client and used by its own Cooldown Manager settings. `GetRealZoneText` for the zone. The saved data moves to version 2, with a migration for what's there now.
+
+### What to try
+
+Every view with each range, one character and all, and each filter. The limit set to 1,000 with more entries than that, then raised again. Load older, close, open. Grouped loot opened and closed. Move an entry and check the day's totals and "Balanced". A goal for one character and for the account. Saved data size, and login time before and after.
