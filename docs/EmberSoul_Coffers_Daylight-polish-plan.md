@@ -1,6 +1,6 @@
 # EmberSoul Coffers (DaylightUI Plugin): polish plan, 0.4.0
 
-Owner: Nick (CurseForge **ExGadris**). Written 2026-12-25. Four rounds of pictures; the last one worked in the Ledger's answer in normal size, a time for the old-prices warning, auctions that end soon, switches for what shows, full pages on the first day, and all three coins on What to make. Status: **approved by Nick on 2026-12-25 ("Build it"). Built as 0.4.0 (addon commit 5464c4d) on 2026-12-26; not yet tested in game.** What differs from the text is in §8.
+Owner: Nick (CurseForge **ExGadris**). Written 2026-12-25. Four rounds of pictures; the last one worked in the Ledger's answer in normal size, a time for the old-prices warning, auctions that end soon, switches for what shows, full pages on the first day, and all three coins on What to make. Status: **approved by Nick on 2026-12-25 ("Build it"). Built as 0.4.0 on 2026-12-26 (addon commit 5464c4d, mail fix 6f62a2b) and confirmed in game by Nick the same day.** What differs from the text is in §8.
 
 Based on 0.3.1 (confirmed in game). Every screen was drawn from the real addon outside the game and reviewed for layout, ease of use, function and wording. The findings were then checked against the code. Pictures: `_ref/coffers-offline-runner/out/coffers-mockups-4.html`, and `coffers-mockups-3.html` for the pages that did not change (local only). The "Proposal" pictures are drawings.
 
