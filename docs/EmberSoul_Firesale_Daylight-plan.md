@@ -122,7 +122,7 @@ One function decides every item, and the seller, the preview, the bag markers an
 
 **Categories at the start:** Never sell, Always sell, Sell to vendor, Junk (greys). Only Junk is on and filled; the rest start empty. Your own categories: a name, a colour, an action, on/off.
 
-**Protections that start on, as visible Keep rules** (switch any off): Rare and better, unless a rule or mark names the item · used in one of your known recipes (Coffers) · on your shopping list (Coffers) · appearance not collected yet (if the game answers it reliably in Forever, see tests).
+**Protections that start on, as visible Keep rules** (switch any off): Rare and better, unless a rule or mark names the item · used in one of your known recipes (Coffers; vendor reagents and dusts included) · on your shopping list (Coffers; keeps up to what the list still needs, accepted alternatives included, and everything of an item you added by hand) · appearance not collected yet (if the game answers it reliably in Forever, see tests).
 
 **Conditions:**
 
@@ -152,6 +152,9 @@ The default follows **Coffers' own advice**, so it agrees with Coffers' tooltip:
 - Otherwise → **To vendor**: sold.
 - No recent price → **Needs a price**: kept until Coffers has one (greys always vendor).
 - Bound → vendor.
+- Coffers says **Disenchant** (you or an alt would get more by disenchanting): kept, with "your alt X can disenchant this for ~Y" (Nick, 2027-01-01).
+- Coffers says **Keep** (used in a recipe): an Always sell item beats that Keep rule (decision 7), so Coffers' answer without the recipe protection decides.
+- **Price age:** a DaylightUI-only price takes the last full scan as its age; the age test only stops an item going To auction or Wait, it never turns a Vendor answer into Needs a price (2027-01-01).
 
 Options (dropdowns): compare with Coffers' advice / usual / lowest now / the lower of the two · margin: follow Coffers (default) / 10 / 20 / 50 / 100% (picking a number is "your own margin") · a price older than 1 / 3 / 7 / 14 days counts as none.
 
@@ -340,7 +343,7 @@ About 4,000 of those lines are reused from Coffers, your own GPL code: Core, par
 ### 14.1 Before 1A starts
 
 1. **The six decisions in §14.6**: settled 2027-01-01.
-2. **The EmberSoulCoffersAPI v1 contract, written down.** I draft the Firesale side as a short spec (the calls, their answers, the ledger hand-off) for your Coffers chat to build against. It also has to tell Coffers not to record its own money-only line for a sale Firesale reports, or vendor income counts twice. Firesale doesn't wait for Coffers' release, only for the agreed contract.
+2. **The EmberSoulCoffersAPI v1 contract, written down.** I draft the Firesale side as a short spec (the calls, their answers, the ledger hand-off) for your Coffers chat to build against. Written 2027-01-01: [EmberSoul_Coffers_Daylight-api-v1-spec.md](EmberSoul_Coffers_Daylight-api-v1-spec.md). It also has to tell Coffers not to record its own money-only line for a sale Firesale reports, or vendor income counts twice. Firesale doesn't wait for Coffers' release, only for the agreed contract.
 3. **The API check.** Fetch the latest forever UI source. Check every game call 1A uses against Blizzard's generated docs for the live build (GetMouseFoci for the mark keys, the tooltip data for trade timers, C_TransmogCollection, guild repair, the buy-back calls).
 4. **An offline check.** Coffers' offline runner (`_ref/coffers-offline-runner`) loads the addon in the real DaylightUI 3.5.2. It gets vendor, buy-back and repair mocks so syntax and load-order errors are caught before handover. It can't show vendor refusals, taint or Forever's real answers; only the game can.
 5. **The repo.** The first commit goes to `Bruhalla-Forge/Embersoul-Firesale-DaylightUI-Plugin` at the 1A handover. The workspace then adds it as the submodule `EmberSoul_Firesale_Daylight`.
