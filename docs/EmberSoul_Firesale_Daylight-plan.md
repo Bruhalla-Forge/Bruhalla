@@ -1,6 +1,6 @@
 # EmberSoul Firesale (DaylightUI plugin): draft plan
 
-Owner: Nick (CurseForge **ExGadris**). Written 2026-12-31. **Draft for review: nothing is built.** Name chosen 2026-12-31: **EmberSoul Firesale**, "the plugin" or "Firesale" below.
+Owner: Nick (CurseForge **ExGadris**). Written 2026-12-31. **Draft for review: nothing is built.** Build chunks signed off 2027-01-01 (§14), with their six decisions (§14.6). Name chosen 2026-12-31: **EmberSoul Firesale**, "the plugin" or "Firesale" below.
 
 **Identity** (matching Coffers): folder and `.toc` name `EmberSoul_Firesale_Daylight`; `## Title: EmberSoul Firesale (DaylightUI Plugin)`; `## Category: DaylightUI Plugins`; logo: the EmberSoul flame, the same `Media/logo.png` as Coffers (Nick's brand art); saved table `EmberSoulFiresaleDaylightDB`; chat command `/firesale`, plus `/fs` only when no other addon has it (the way Coffers adds `/cof`); GitHub repo `Bruhalla-Forge/Embersoul-Firesale-DaylightUI-Plugin` (created 2026-12-31, still empty), added as a submodule at the path `EmberSoul_Firesale_Daylight` once it has its first commit (the way Coffers' repo `embersoul_coffers_daylightui_plugin` sits at `EmberSoul_Coffers_Daylight`).
 
@@ -67,7 +67,7 @@ Built like Coffers (Nick's own GPL code, so its window adapter can be reused): s
 ### Overview: what happens at the next vendor
 
 1. **Four boxes:** To vendor (items, gold) · To auction (items, about how much after the cut) · Kept (how many) · Repair (who repairs, durability, last cost).
-2. **One notice line**, only when true: "Scrap2 sells junk: you chose Scrap2, so ours is paused" · "You gave junk selling back to DaylightUI" · "No recent prices: Always sell items wait for one".
+2. **One notice line**, only when true: "Autoloot sells junk: you chose Autoloot, so ours is paused" · "You gave junk selling back to DaylightUI" · "No recent prices: Always sell items wait for one".
 3. **The list**, grouped by what will happen (To vendor, To auction, Wait: market low, Needs a price, Kept). Columns: item, count, what happens, value, which category or rule decided. Pointing at a row shows the whole reason, e.g. "Rule *Old cloth* · vendor 35s · auction usual 2g 10s, after the 5% cut and deposit beats vendor by 460%". Right-click: Always sell · Never sell · Keep… · Open its category.
 4. **Kept, folded:** a count per reason (equipment set, used in a recipe, on the shopping list, refundable, DaylightUI lock, Never sell…).
 5. **Drop zone:** "Drag an item here to Always sell it." The item doesn't move.
@@ -111,9 +111,9 @@ One function decides every item, and the seller, the preview, the bag markers an
 
 **Order, first match wins:**
 
-1. **Never sold, whatever you set:** no vendor price · refundable · trade timer · quest item · equipment set (ours, and DaylightUI's set protection) · a bag you've set to skip junk selling.
+1. **Never sold:** always, whatever you set: no vendor price · refundable · trade timer · quest item. While switched on (both start on, and a mark can't beat them): equipment set (ours, and DaylightUI's set protection) · a bag you've set to skip junk selling (decision 4, 2027-01-01).
 2. **Firesale naming the exact item:** your marks, and items listed by name in a category. This beats your own broad Keep rules and DaylightUI's junk marks and locks (Nick: "a rule for an item in Firesale would override it"), with a warning chip in the preview when a rule or a DaylightUI lock disagrees.
-3. **DaylightUI's Junk category** counts as Junk: the player's junk pins and whatever DaylightUI (or another plugin, such as HALO's junk filters) puts in that category, asked the way DaylightUI's own seller asks, per slot. Its **locks** count as kept. Read only, we never change them.
+3. **DaylightUI's Junk category** counts as Junk: the player's junk pins and whatever DaylightUI (or another plugin, such as HALO's junk filters) puts in that category, asked the way DaylightUI's own seller asks, per slot. **Your own junk pins** go straight to Junk. **Items another plugin's filter put there** are first checked against the default protections (Rare and better, recipes, shopping list, appearance) and kept if one matches (decision 2, 2027-01-01). Its **locks** count as kept while "Respect DaylightUI locks" is on (it starts on). Read only, we never change them.
 4. **Keep rules**, in your order.
 5. **Sell rules**, in your order. "Greys → Junk" is the last one, there from the start, and can be switched off.
 6. Nothing matched: **left alone**, and shown as such.
@@ -183,7 +183,7 @@ Going the other way, Coffers features that use Firesale (the Sell tab skip and t
 
 Version 1 (chunk 1): is it ready · advice for an item · usual / lowest / listed / sold a day · vendor value · cut · deposit · disenchant value and who can · used in my recipes · on my shopping list · how many I own · tell me when prices change.
 
-What that gives the plugin, chunk by chunk:
+What that gives the plugin, chunk by chunk (chunk 1 is built as 1A and 1B, §14):
 
 **Chunk 1**
 - Always sell decided the same way as Coffers' tooltip.
@@ -211,16 +211,16 @@ Settings live on the DaylightUI options page (no pop-ups in the window); the gea
 
 | Page | Setting | Default |
 |---|---|---|
-| Selling | Who sells junk: this plugin / DaylightUI | this plugin |
+| Selling | Who sells junk: this plugin / DaylightUI (saved in Firesale's own account-wide table, not the DaylightUI profile: decision 3) | this plugin |
 | | Sell when the vendor opens | on |
 | | Stop for a click: never / every 12 sales / before anything worth over X | never |
 | | Pace: safe 0.25 s / normal 0.2 s / fast 0.15 s | normal |
 | | Order: greys first then cheapest / cheapest first | greys first |
 | | Chat line when the vendor closes | on |
 | | Always show the strip | off |
-| Protection | Equipment sets · uncollected appearances · used in my recipes · on my shopping list · refundable · DaylightUI locks, junk marks and skipped bags · Rare and better unless named | all on |
+| Protection | Equipment sets · skipped bags (marks can't beat these) · respect DaylightUI locks (marks beat them) · Rare and better unless named · used in my recipes · on my shopping list · uncollected appearances (Keep rules, marks beat them). Not switches: no vendor price, refundable, trade timer, quest item (decision 4) | all on |
 | Always sell | Compare with · margin · price too old after | Coffers' advice (DaylightUI's price without Coffers) · follow Coffers (20% without Coffers) · 7 days |
-| Repair | Who repairs: this plugin / DaylightUI / nobody · below durability · guild funds first · spending cap | this plugin (asked in setup) · always · off · off |
+| Repair | Who repairs: this plugin / DaylightUI / nobody (account-wide, like who sells) · below durability · guild funds first · spending cap | this plugin (asked in setup) · always · off · off |
 | Bags and tooltips | Bag markers (each sign) · dim what sells · each tooltip line · hide our line when Coffers says the same | on · off · on · on |
 | General | Setup guide (reopen) · What's new (reopen) · Other addons: who does which job | buttons · buttons · as chosen in setup |
 
@@ -268,7 +268,7 @@ Nick's ask: detect plugins and addons that override or do what Firesale (or Coff
 **How we find them, in layers:**
 1. **Our holds:** one Override per job. No handle back means someone else holds it: name them and ask.
 2. **Losing a hold:** on `SettingChanged`, if the player took it back, stand down and remember that choice; if another plugin took it, stand down and ask. At every vendor visit we also check the setting still reads ours.
-3. **A list of known addons**, checked before the first vendor visit: each entry has its folder name, the job it does, a read-only check of whether that option is actually on in it, and where to turn it off. Installed is not the same as selling: we ask only when its option is on. Seed: Scrap (Scrap2), Daylight Autoloot, HALO (details below). Later candidates, each only after its files are reviewed: Leatrix Plus, ElvUI, Vendor, Dejunk, Peddler, "Forever Haggle".
+3. **A list of known addons**, checked before the first vendor visit: each entry has its folder name, the job it does, a read-only check of whether that option is actually on in it, and where to turn it off. Installed is not the same as selling: we ask only when its option is on. Seed: Daylight Autoloot, HALO (details below). **Scrap2 is left off** (Nick, 2027-01-01: Firesale isn't meant to be compatible with it); if a player runs both, only the safety net (layer 4) notices. Later candidates, each only after its files are reviewed: Leatrix Plus, ElvUI, Vendor, Dejunk, Peddler, "Forever Haggle".
 4. **A safety net for addons not on the list:** while a vendor is open, watch for sales and repairs we didn't start and find which addon made them. It can't stop the first sale and may misname an addon, so it only offers the question; it needs an in-game test.
 
 **What the question can do:** "Firesale or <addon>" per job (junk selling, repair, bag markers where they clash).
@@ -310,55 +310,458 @@ HALO sells nothing on its own and has no repair. What matters:
 
 **For Coffers** (Nick's Coffers chat): HALO's profession profit price sources, when one is picked, bypass Coffers' price choice in the profession window; its Data Tooltip silences DaylightUI's price lines and adds disenchant and used-in rows that repeat Coffers'.
 
-**Decided 2026-12-31:** the Glowey-free list above. **Still to decide:** whether DaylightUI's own manual "Sell junk" buttons stay as they are (they sell by DaylightUI's logic, not ours) or are wrapped to use Firesale's rules.
+**Decided 2026-12-31:** the Glowey-free list above. **Decided 2027-01-01 (decision 1):** while Firesale sells junk, DaylightUI's two manual "Sell junk" buttons (vendor window and bags window) sell by Firesale's rules, through our fail-safe wrapper, and DaylightUI gets them back if Firesale turns itself off. The game's own "Sell All Junk" button, which DaylightUI's vendor button also falls back to, is greyed while it would sell something Firesale keeps (the way DaylightUI greys it for its locks).
 
 ## 13. What it hooks, and how safely
 
 - **DaylightUI's documented plugin API:** registration, options pages, `StyleChanged`, bag paint, tooltip lines, data text, `Override` (to hold `Bags.sellJunk` and, when chosen, `NPC.autoRepair`), the vendor window frame, its public auction prices (the fallback when Coffers is missing).
 - **DaylightUI internals, read only and guarded:** its junk marks and locks; the window adapter we reuse from Coffers.
 - **The game:** selling, buy-back and repair at an open vendor; container and item facts. None of these return secret values; no combat data decides anything (selling only waits for combat to end).
-- **Scrap2 and other sellers or repairers:** handled by the question in §12; we never touch their settings.
+- **Other sellers or repairers:** handled by the question in §12; we never touch their settings. Scrap2 isn't supported alongside Firesale.
 - **The Coffers fail-safe pattern:** every part can turn itself off and hand everything back, with one chat line. DaylightUI must keep working whatever the plugin does.
 
-## 14. Build split
+## 14. Build chunks (signed off by Nick 2027-01-01)
 
-**Chunk 1: the whole selling product** (plugin) **+ Coffers API version 1** (a Coffers release, built alongside):
-- the window (Overview, Rules, Sold) and options pages;
-- the engine: protections, categories, rules, marks, Always sell;
-- the seller and the strip, taking junk selling over from DaylightUI;
-- repair;
-- bag markers, tooltip lines, key bindings, data text, chat lines;
-- Sold history with buy-back, itemised ledger entries in Coffers (when Coffers has the API);
-- the setup guide, What's new, and the other-addons question (§11, §12), with the reviewed known-addons list.
+Written from the settled plan by three planners with different angles (fewest chunks, riskiest first, code dependencies first), merged, then checked by a completeness critic and a feasibility critic that checked the API facts against `refs/DaylightUI/API.md` and the Forever 71619 UI source. Their fixes are folded in below. The decisions they raised are in §14.6.
 
-**Coffers side** (Nick's Coffers chat): `EmberSoulCoffersAPI` v1 and the ledger call, plus its own setup guide, What's new and other-addons question to the same design. Firesale ships without waiting for it.
+| Chunk | What you get | About | Release |
+|---|---|---|---|
+| **1A: Firesale at the vendor** | selling, the strip, repair, bag markers, tooltips, mark keys, options, the setup guide, the other-addons question | 8,500 lines | test build only (it has no window) |
+| **1B: the window** | Overview, Rules, Sold with buy-back, the full conditions list, data text, What's new | 6,500 lines | **first CurseForge release**, version 1 |
+| **2: with Coffers** | the §9 chunk-2 extras, restock, sharing rule sets | 3,800 lines | 0.2.0, with a Coffers release |
+| **3: only if you want it** | mail, bank, stack splitting | 1,300 lines | 0.3.0 |
 
-In-game tests inside this chunk, each with its fallback:
+About 4,000 of those lines are reused from Coffers, your own GPL code: Core, parts of the DaylightUI adapter, the window kit, the Options, Openers, Tooltip and Bindings patterns.
+
+**Why version 1 is two chunks, not one.** A single chunk would be about 15,000 lines of Lua going into the game untested, with nothing to parse it first. Also, 1A holds 14 of the 18 untested behaviours, and several of their fallbacks change what the window has to draw. One click per batch changes the strip and the Overview. Pins-only junk changes the Kept reasons. A failed repair hold changes the Repair box, and a failed setup guide means our own setup window. Building the window on an engine that hasn't been confirmed would mean reworking both at once. The setup guide and the other-addons question stay in 1A, not in a third chunk: taking junk and repair by default is only safe with the question there beside it. The tooltip lines let you check every decision the engine makes before the window exists.
+
+**Chunk 2 is a real boundary:** three of its items need Coffers calls that don't exist yet, and the rest need EmberSoulCoffersAPI v1 live and confirmed. Chunk 3 is optional, as the plan already says.
+
+### 14.1 Before 1A starts
+
+1. **The six decisions in §14.6**: settled 2027-01-01.
+2. **The EmberSoulCoffersAPI v1 contract, written down.** I draft the Firesale side as a short spec (the calls, their answers, the ledger hand-off) for your Coffers chat to build against. It also has to tell Coffers not to record its own money-only line for a sale Firesale reports, or vendor income counts twice. Firesale doesn't wait for Coffers' release, only for the agreed contract.
+3. **The API check.** Fetch the latest forever UI source. Check every game call 1A uses against Blizzard's generated docs for the live build (GetMouseFoci for the mark keys, the tooltip data for trade timers, C_TransmogCollection, guild repair, the buy-back calls).
+4. **An offline check.** Coffers' offline runner (`_ref/coffers-offline-runner`) loads the addon in the real DaylightUI 3.5.2. It gets vendor, buy-back and repair mocks so syntax and load-order errors are caught before handover. It can't show vendor refusals, taint or Forever's real answers; only the game can.
+5. **The repo.** The first commit goes to `Bruhalla-Forge/Embersoul-Firesale-DaylightUI-Plugin` at the 1A handover. The workspace then adds it as the submodule `EmberSoul_Firesale_Daylight`.
+
+### 14.2 Chunk 1A: Firesale at the vendor
+
+**After it:** there's no Firesale window yet, but everything else works:
+- On first login, Firesale's setup guide in DaylightUI's setup window asks who sells junk and who repairs, how the sale runs, what is protected, and which addon does which job when Daylight Autoloot or HALO would do the same.
+- At any vendor, Firesale sells greys, DaylightUI's Junk category and anything marked Always sell. It sells one item at a time to the end, never sells a protected item, and repairs the way you chose.
+- The strip shows progress. Bag markers and tooltip lines say what will happen to every item and why, and the mark keys work on the item under the mouse.
+- Every setting is on DaylightUI's options pages, and every confirmed sale is recorded for the Sold tab in 1B.
+
+**Builds:**
+- **Seller (§3):** all eight steps: the checks before every sale, a fresh look at the bags each step, the same-item check, counting only confirmed sales, the pace, the order, the game's three answers, trade-timer and refundable items. No limit by default. "Stop every 12 sales" with **Sell 12 more (N left)**, and "before anything worth over X". The strip's Sell button as a manual retry. Each confirmed sale's real gold change is measured and recorded (time, item, count, gold measured or estimated, category or rule, character, vendor visit), kept 30 days or 2,000 rows. That record is fixed now, so 1B needs no migration.
+- **Strip (§5):**
+  - all five states, docked under DaylightUI's vendor window or the game's, and it follows a live swap;
+  - the hover list;
+  - "Always show the strip";
+  - the switchable chat line when the vendor closes.
+  - (The Done state's click arrives with the Sold tab in 1B.)
+- **Engine (§6):**
+  - the one decide-this-item function, in the order §6 sets (with decisions 2 and 4);
+  - unknown values: a Keep rule counts them as a match, and a Sell rule waits;
+  - an answer cached per slot, refreshed on bag or price changes.
+  - The full category model: name, colour, action (including Keep only N), on/off, All of / Any of, item entries with keep N each, which characters. 1A stores and obeys all of it; the editor comes in 1B.
+  - The four starting categories, and the default protections as visible Keep rules.
+  - Always sell with its outcomes and options. Without Coffers, "Wait: market low" never shows, and the Compare with choices that need two prices are greyed with "needs EmberSoul Coffers".
+  - A mark is stored as an item entry in the Always sell or Never sell category, so there is one store, and the Rules tab in 1B shows the same entries.
+- **Conditions (start):** the conditions the starting rules need: quality, the recipe and shopping-list checks (greyed without Coffers), appearance collected. The shape every condition is saved in is set here. 1B adds the rest.
+- **Marking:** the Always sell and Never sell keys (no keys set by default), plus `/firesale always <link>` and `/firesale never <link>`, or with no link for the item under the mouse. If the keys fail in Forever, items can still be marked before the window exists.
+- **Bags and tooltips (§7):**
+  - Markers are coin, tag and shield (new art), coloured by category, with dimming as an option.
+  - The corner is a setting, **top left** by default (decision 6): never top right while Autoloot's markers are on, and never bottom right, where HALO's arrows go.
+  - In the bank and an alt's bags the markers mean "what would happen if it were in your bags", worked out from the item alone (no DaylightUI Junk or lock reads there), and the tooltip says so.
+  - One chat line when DaylightUI's Bags module is off.
+  - Tooltip lines, each with its own switch, hidden when Coffers or HALO already say the same.
+  - The strip's key binding.
+- **Repair (§8):**
+  - Firesale holds DaylightUI's repair setting, and repairs only below a durability you pick, with a spending cap.
+  - Guild funds go first; like DaylightUI, it checks the cost again after a guild repair and falls back to your own gold when the guild bank was short, counting that against the cap.
+  - The Repair dropdown: this plugin, DaylightUI or nobody.
+  - The last repair (cost, time, own or guild gold) is saved for 1B's Repair box.
+- **Coffers bridge, Firesale side (§9, chunk 1):** a guarded reader for EmberSoulCoffersAPI v1. It decides Always sell the way Coffers' tooltip does, backs the recipe and shopping-list protections, and hands each measured sale to Coffers' ledger. Each of these shows "needs EmberSoul Coffers" until the API exists.
+- **Options (§10):**
+  - All six pages with the plan's defaults.
+  - A **Greys → Junk** switch on the Selling page. A Protection page switch and the matching Keep rule's on/off in 1B are the same stored value.
+  - When a job is paused because you chose another addon, the Selling and Repair pages say so ("paused: you chose Autoloot") and point to General.
+- **Setup guide (§11):**
+  - Registered with DaylightUI when it reports login; page 5 is decided there and then.
+  - If one of Autoloot's popups is showing, the guide waits and we open it ourselves once the popup closes.
+  - "Who sells" and "who repairs" keep their own draft on the guide's pages, applied only on Finish, so X really keeps the defaults. Both choices are saved in our own account-wide table (decision 3).
+  - The chat line after X, and the same line on characters where DaylightUI's setup was skipped. Reopened by `/firesale setup`, our General page and DaylightUI's Plugins page.
+  - Fallback: our own small window with the same pages.
+- **Other addons (§12):**
+  - All four layers, the question popup (in the What's new look, a shared frame) and **Show me the setting**.
+  - When DaylightUI gives no hold back, we first check whether its Bags module is even there, and who holds the setting. A missing Bags module means there is no junk selling to take over, so no question is asked.
+  - A change to a held setting with no named source (the player, DaylightUI's setup guide, a profile switch, or Autoloot's overlap buttons) counts as **taken back**. Right after a profile switch we re-apply your saved choice instead.
+  - DaylightUI's repair row has no key, so "Show me the setting" for repair opens DaylightUI's NPC page and names the row.
+  - Autoloot's force-looted whites can't be predicted from outside, so the note says "Autoloot may also sell force-looted whites".
+  - The safety net notices sales and repairs we didn't start, and names the addon only when it can tell.
+  - DaylightUI's two manual Sell junk buttons sell by Firesale's rules through our wrapper, and the game's "Sell All Junk" is greyed while it would sell something we keep (decision 1). Hooks: `me.Wrap` on DaylightUI's two button functions; `C_MerchantFrame.IsSellAllJunkEnabled` and the game button's state.
+- **Fail-safe (§13):** every part can turn itself off and give back its hold, with one chat line.
+- **Commands:**
+  - `/firesale` (our options until 1B), plus `/fs` only if no other addon uses it;
+  - `/firesale setup`;
+  - `/firesale probe`, which prints the Forever facts for you to paste back;
+  - a test-build-only way to replay first run (in the handover notes).
+
+**Files:**
+- **Adapted from Coffers:**
+  - `.toc`, `Bindings.xml`;
+  - `Core.lua` (the GPL notice, `ns.Print`, the fail-safe, events, timers, the after-combat queue, commands);
+  - `Daylight.lua` (registration and guarded helpers, plus new pieces: the setting holds, finding the vendor window, bag paint, tooltip registration, OpenOptions and the setup glue);
+  - `Tooltip.lua`, `Options.lua`.
+- **New:**
+  - `Data.lua` (saved table version 1);
+  - `Items.lua` (the bag scan from Coffers' Inventory, plus new item facts);
+  - `DaylightJunk.lua` (read-only view of DaylightUI's Junk category, locks and skipped bags);
+  - `Prices.lua`, `Coffers.lua`, `Conditions.lua`, `Engine.lua`, `Seller.lua`, `History.lua`, `Strip.lua`, `Repair.lua`, `Others.lua`;
+  - `UI/Popup.lua` (the shared popup frame), `Question.lua`, `Setup.lua`, `Bags.lua`.
+- **Media:** `logo.png` (the flame, as in Coffers), and marker art made fresh.
+- **Repo only, never in the zip:** `LICENSE`, `.gitattributes`, `README.md` (logo first), and `CurseForge.md` (started now).
+
+**Tests in this chunk:**
 
 | Test | Fallback if it fails |
 |---|---|
-| 30+ items sell to the end from a timer, at 0.25 / 0.2 / 0.15 s, no blocked-action error | one click per batch on the strip |
-| Closing the vendor mid-run uses or equips nothing | (must pass) |
-| Taking junk selling from DaylightUI holds; giving it back makes us stand down | (must pass) |
-| The strip under both vendor windows and through a swap | — |
-| Refundable and trade-timer items are skipped | keep them by tooltip text |
+| 30+ items sell to the end from a timer at 0.25, 0.2 and 0.15 s, with no blocked-action error | one click per batch on the strip's Sell button (and its key) |
+| Closing the vendor mid-run uses or equips nothing | must pass |
+| Taking junk selling from DaylightUI holds; ticking it back makes us stand down and remember it | must pass |
+| Switching DaylightUI profiles while we hold both jobs: the holds come back | must pass |
+| DaylightUI's Bags module off or missing: no question, no error | must pass |
+| The strip docks under both vendor windows and follows a swap | the game's vendor window only, or a floating strip at a saved spot |
+| Refundable and trade-timer items are skipped | recognise them by their tooltip text |
+| "Appearance not collected" gives sane answers in Forever | the protection ships off, marked "not reliable in Forever yet" |
+| The mark keys work over a hovered bag item, under Rich and Simple tooltips | the `/firesale always` and `never` commands (drag and right-click come in 1B) |
+| Guild-funds repair exists in Forever, and a short guild bank falls back to your own gold | the option hides |
+| Taking repair from DaylightUI holds (DaylightUI can't name who holds it) | say who repairs on our pages and in the question only |
+| The gold change of each confirmed sale can be measured | record vendor price × count, marked as an estimate |
+| DaylightUI's plugin setup guide shows for Firesale, and X keeps the defaults | our own small window with the same pages |
+| The setup guide waits for Autoloot's popups | wait a fixed few seconds after login |
+| Autoloot's three sell switches read correctly through DaylightUI, including with its module off | treat Autoloot as selling whenever it's loaded |
+| Show me the setting lands on Autoloot's toggles, flashing | open the plugin's section and name the setting |
+| Asking DaylightUI's Junk category per slot includes HALO's junk filters, and stays cheap with full bags | pins and greys only, with a note that HALO's filters need DaylightUI's own seller |
+| The safety net notices sales we didn't start, with no taint, and names the addon when it can tell | rely on the known-addons list only |
+| DaylightUI's two Sell junk buttons sell by our rules, the game's Sell All Junk greys while it would sell something we keep, and DaylightUI gets its buttons back when Firesale turns itself off | leave them alone, with a note on General |
+
+**What to try in game:**
+
+*Setup and first run*
+
+1. **Before you start.**
+   - Turn BugSack on, then copy `builds/EmberSoul_Firesale_Daylight` into your AddOns folder.
+   - Have DaylightUI 3.5.2 running with its Bags, Tooltip and AuctionHouse modules on, plus Coffers 0.6.1. Coffers has no API yet, so its options should show greyed.
+   - Use junk you can spare: buy-back holds only the last 12.
+   - Install Daylight Autoloot and HALO.
+2. Type `/firesale probe` and paste everything it prints.
+3. **First login.**
+   - Firesale's guide appears in DaylightUI's setup window.
+   - Page 1 shows what your greys are worth and asks who sells junk.
+   - Page 2 asks who repairs (guild funds are hidden if you have no guild repair).
+   - Page 3 offers "sell everything" or "stop every 12".
+   - Page 4 lists the protections, with the recipe and shopping-list ones marked "needs EmberSoul Coffers".
+   - Page 5 appears only when Autoloot or HALO sells.
+   - Page 6 explains Always sell.
+   - Press Finish: no errors, one chat line at most.
+4. **First run again, closed with X.** Use the first-run replay from the handover notes.
+   - On page 1, switch junk to DaylightUI, then close with X: Firesale still takes junk and repair, and one chat line names `/firesale setup`.
+   - Reopen with `/firesale setup`, change nothing, press X: your current choices are kept.
+   - On a character whose DaylightUI setup was skipped: the same chat line.
+   - The General button and DaylightUI's Plugins page also reopen the guide.
+5. **The options.**
+   - `/firesale` opens DaylightUI's options on Firesale's six pages.
+   - In DaylightUI's Bags options, "Sell junk automatically" says Firesale holds it.
+   - DaylightUI's repair row shows unticked, which is expected; our Repair page says Firesale repairs.
+
+*Selling*
+
+6. **The big sale.**
+   - Note your gold, then open a vendor with 30+ junk items: greys, plus whites you've Alt-right-clicked "Sell as junk".
+   - The strip shows "Checking…", then "Selling 7 of N" with a bar, then "Sold N for …".
+   - Everything leaves, with no blocked-action error.
+   - The chat line appears when you close the vendor, and its total matches your real gold change.
+7. Refill and try each pace (safe, normal, fast). Tell me if any pace leaves items behind or stalls.
+8. **Stopping.**
+   - Close the vendor mid-run: it stops at once, nothing is used or equipped, and the cursor is empty. Reopen it: selling carries on.
+   - Press Stop: it stops.
+   - Walk out of range: it stops with "too far".
+9. **Stop for a click.**
+   - Set "every 12": it stops at 12 and offers "Sell 12 more (N left)". Press it, then try the strip's key binding.
+   - Try "before anything worth over X".
+   - Turn off "Sell when the vendor opens": nothing sells until you click Sell.
+   - Try "cheapest first".
+10. **The strip.** Turn DaylightUI's vendor window off: the strip docks under the game's window. Swap back with a vendor open: the strip follows. Try "Always show the strip".
+11. **Handing junk back and forth.**
+    - Tick DaylightUI's own "Sell junk automatically": Firesale stands down and DaylightUI sells at the next vendor. `/reload`: still DaylightUI.
+    - Pick Firesale again on our Selling page.
+    - Switch DaylightUI profiles while Firesale holds both jobs: both holds come back.
+
+*What's kept, and marking*
+
+12. **Protections.** An equipment-set item, a blue, a quest item, a freshly bought (refundable) item and, if you have one, a trade-timer item are all kept. The strip's hover and the tooltips say why, and nothing asks you to confirm anything. Press the Always sell key over the set item and the refundable item: both stay kept, and the tooltip names the reason.
+13. **DaylightUI's lock.** Alt-right-click Lock a grey, and set one bag to skip junk selling: both are kept. Press Always sell over the locked grey: it now sells, and the tooltip says Firesale overrides DaylightUI's lock.
+14. **The mark keys.**
+    - Bind them (Key Bindings > AddOns > EmberSoul Firesale).
+    - Always sell on a blue: "Rare and better" no longer keeps it.
+    - Never sell on a grey: it's kept, with a shield.
+    - Do both with DaylightUI's tooltips on Rich, then on Simple. Then try `/firesale always` and `/firesale never` with a Shift-clicked link.
+15. **Switches.** Turn "Rare and better" off: a blue you can spare sells. Turn Greys → Junk off: greys stay.
+16. **Always sell without Coffers.**
+    - After a DaylightUI auction house scan, mark a trade good that auctions well above vendor: it's kept as To auction.
+    - Mark a cheap one: it sells.
+    - An item never seen at the auction house waits as "Needs a price". A grey marked Always sell still vendors, and so does a soulbound item.
+    - Try margins 10, 50 and 100%, and "price too old after 1 day".
+    - "Coffers' advice" and the two-price Compare with choices are greyed.
+17. **Appearances.** Tell me what "appearance not collected" says on armour you know you have and haven't collected.
+
+*Repair*
+
+18. **Repair.**
+    - With damaged gear at a repair vendor: Firesale repairs, with one chat line.
+    - Set "below 50%": at 80% nothing happens.
+    - Set a spending cap below the cost: no repair, and it says why.
+    - In a guild with repair rights, "guild funds first" uses guild gold (or tell me the option is hidden).
+    - Set Repair to DaylightUI, then to Nobody, and check who repairs each time.
+    - While Firesale repairs, tick DaylightUI's own repair row: Firesale stands down. Show me the setting for repair opens DaylightUI's NPC page and names the row.
+
+*Bags and tooltips*
+
+19. **Bag markers.** Coin, tag and shield appear in your bags (category and plain views), in the bank and in an alt's bags; there, the tooltip says "if it were in your bags". Try dimming and the corner setting. With Autoloot's markers on, top right isn't offered, and nothing covers HALO's arrows.
+20. **Tooltips.** Switch each of our lines off and on. With HALO's Data Tooltip rows on, try the option that hides our auction-vs-vendor line.
+
+*Other addons*
+
+21. **HALO.** Turn on its value and class junk filters: those items sell as Junk, except Rare-and-better ones (and recipe or shopping-list items), which are kept with a reason. A blue you pinned as junk yourself still sells. Right-click a bag category heading at a vendor with HALO's option on: it sells, and no question comes up.
+22. **Daylight Autoloot** (defaults on).
+    - The question lists only the switches that are on, and Show me the setting opens each one, flashing.
+    - Choose Autoloot: Firesale's automatic selling pauses, the strip and the Selling page say why, and Sell still works by hand. The tooltips say Autoloot will sell the item.
+    - Turn its switches off and `/reload`: no question. Turn one back on: the question returns.
+    - Switch Autoloot's module off in DaylightUI: it's still treated as selling.
+    - Autoloot's overlap-window buttons count as you taking junk selling back.
+    - The setup guide waits until Autoloot's popup closes.
+    - Change the choice on our General page.
+23. **The safety net.** With another seller left on, open a vendor: Firesale notices the sales it didn't start and offers the question once. Tell me about any taint or blocked-action lines.
+24. **Manual Sell junk buttons.** Mark a grey Never sell. Press DaylightUI's vendor-window "Sell junk" and its bags-window button: everything else sells, the grey stays. With DaylightUI's vendor window off, the game's "Sell All Junk" is greyed while that grey is in your bags, and works again once it's gone. Turn Firesale's junk selling over to DaylightUI: all three behave as before.
+
+*Safety*
+
+25. At a vendor, open the bank, mail or trade if you can: nothing sells. Get into a fight at a vendor: selling waits, then resumes.
+26. **Changes and reloads.**
+    - Turn DaylightUI's Bags module off and `/reload`: one chat line, no question, and selling still works.
+    - Switch profiles on another character: marks, categories and choices are untouched.
+    - `/reload` with a vendor open: the strip comes back.
+    - Change DaylightUI's style: the strip and the question popup repaint.
+27. If any part prints "Firesale turned … off", paste the BugSack error and check that DaylightUI still sells and repairs on its own.
+
+**What won't be tested until 1B:** Keep only N, keep N per item, which characters, and All of / Any of are built and obeyed in 1A, but only 1B's editor can set them. Anything you can't set up (a trade-timer item, guild repair, a second plugin holding a setting) stays "built, not yet tested in game" in the handover notes.
+
+### 14.3 Chunk 1B: the window (version 1 complete)
+
+**After it:** you open a Coffers-style window (`/firesale`, `/fs`, a key, or the data text) and see exactly what the next vendor will do and why:
+- In Rules you build your own categories from the full conditions list, with a live "matches N items" line.
+- You mark items by dragging, right-clicking or Shift-clicking.
+- In Sold you see every sale and buy items back.
+- A What's new popup announces releases.
+
+**Builds:**
+- **The window (§4),** built on Coffers' window adapter: header, gear to each tab's options page, refills itself, opens in combat, repaints on StyleChanged.
+- **Overview:**
+  - the four boxes; the Repair box shows who repairs, durability and the last cost;
+  - the notice line;
+  - the grouped list, with the full reason on hover and the warning chip;
+  - the right-click menu;
+  - Kept folded into a count per reason;
+  - the drop zone;
+  - the first-run state;
+  - a **disenchant pointer** in the reasons ("your alt X can disenchant this"), through Coffers, greyed without it.
+  - From §12, the window also shows the Autoloot warnings and the drag refusal on its gavel items, HALO's hidden groups, and the paused-job notice.
+- **Rules:** category order, the editor, the Items box, the live line, which characters.
+- **Sold:**
+  - time spans and totals;
+  - Buy back, and Buy back and Never sell;
+  - the Never sell suggestion;
+  - HALO's by-hand sales marked as such.
+  - The strip's Done click opens Sold > This visit.
+- **The full conditions list (§6):** every condition in the table, the game's and Coffers', the Coffers ones greyed without the API.
+- **Marking:** drag, right-click, Shift-click into the Items box.
+- **Data text and the open-window key (§7).**
+- **What's new (§11):**
+  - our popup on the shared frame from 1A, with the banner art;
+  - shown once per version, and waits for other windows;
+  - X brings it back next login;
+  - `/firesale whatsnew` and the options button;
+  - the content table.
+  - Page 6 of the setup guide gets its "open the window" button.
+- Every new part registers with the fail-safe.
+
+**Files:**
+- **Adapted from Coffers:**
+  - the window parts of `Daylight.lua`;
+  - `UI/Kit.lua` (trimmed);
+  - `Window/Window.lua`;
+  - `Openers.lua`.
+- **New:**
+  - `Window/Overview.lua`, `Window/Rules.lua`, `Window/RuleEdit.lua`, `Window/Sold.lua`, `Window/Menus.lua`;
+  - `Conditions.lua` (now complete, with our own table of armour the 60-era classes can wear);
+  - `WhatsNew.lua`.
+- **Media:** `Media/whatsnew-banner.png`, your brand art.
+- `README.md` and `CurseForge.md` are finished for the release.
+
+**Saved:** the window's position and last tab; the Sold time span; folded sections; dismissed suggestions; the last What's new version you've seen. The version 1 shape doesn't change, so no migration is needed.
+
+**Tests in this chunk:**
+
+| Test | Fallback if it fails |
+|---|---|
 | Buy back from our Sold tab | a hint to use the vendor's buy-back tab |
-| "Appearance not collected" gives sane answers in Forever | the rule ships off, marked "not reliable in Forever yet" |
-| "Levels below what I wear" | plain "item level below N" |
-| The key over a hovered item, under DaylightUI's Rich and Simple tooltips | drag and right-click only |
-| Shift-click into the add box (does chat also get the link?) | type the name |
-| Guild-funds repair exists in Forever | the option hides |
-| DaylightUI's plugin setup guide shows for Firesale in Forever, and X keeps the defaults | our own small window with the same pages |
-| Autoloot's three sell switches read right through DaylightUI, including with its module off | treat Autoloot as selling whenever it is loaded |
-| "Show me the setting" lands on Autoloot's and DaylightUI's toggles | open the plugin's section and name the setting |
-| Asking DaylightUI's Junk category per slot includes HALO's junk filters | pins only, with a note that HALO's filters need DaylightUI's own seller |
-| Taking repair from DaylightUI holds (`SettingInfo` has no holder for it) | say who repairs in our own options only |
-| The safety net names the right addon for a sale we didn't start, with no taint | rely on the known-addons list only |
-| What's new shows once per version and waits for other windows | show it on the next login instead |
+| "N or more levels below what I wear there" (rings, trinkets, two-handers, empty slots) | plain "item level below N" |
+| Shift-click into the Items box (does chat also get the link?) | type the name |
+| Dragging a bag item onto the drop zone marks it without moving it | right-click in the window, and the mark key |
+| What's new shows once per version and waits for other windows (tried with an updater replay) | show it at the next login instead |
 
-**Chunk 2: the Coffers extras** in §9 (plus a small Coffers release for its new calls), restock by click.
+**What to try in game:**
 
-**Chunk 3: only if you want it** after chunk 2: mail, bank, stack splitting, one-click delete.
+*Opening the window*
+
+1. Copy the new build over the old one and `/reload`: no errors.
+2. **Ways in.**
+   - Open the window with `/firesale`, `/fs`, the key, and the data text. The data text reads "N to sell · gold", shows a tooltip on hover, and opens the window on click.
+   - With DaylightUI's Info Panel module off: no data text and no error.
+   - Open the window in combat: it opens, but nothing sells until combat ends.
+   - Each tab's gear opens the right options page.
+
+*Overview*
+
+3. **At a vendor.**
+   - The four boxes match the strip and the tooltips, and the Repair box shows the last repair.
+   - The list is grouped, and pointing at a row shows the full reason.
+   - Each item on the right-click menu works, and the marker changes at once.
+4. Kept is folded into counts per reason. Mark a DaylightUI-locked item Always sell: the warning chip shows.
+5. Choose another addon for junk, and let prices get older than the age setting: each notice line appears, one at a time.
+6. **Dragging.**
+   - Drag a bag item onto the drop zone: it becomes Always sell and stays in its slot.
+   - With Autoloot's gavel items at a vendor, the drag is refused and the drop zone says so; right-click still works.
+   - With Autoloot selling, your Keep rules show the Autoloot warning.
+7. Hide HALO's Junk group: the Overview still lists those items.
+8. On a fresh character (the first-run replay), the Overview is already filled with your greys. Every empty part is grey, with one sentence and one next step.
+
+*Rules*
+
+9. **A rule of your own.**
+   - Make a category "Old cloth": a colour, Then Vendor, When All of: Armour › Cloth and item level below 30. The live line counts the matches and the gold.
+   - Move it with the arrows and watch "taken by a rule above" change.
+   - Switch to Any of. The bag markers use its colour. Turn it off and on.
+10. **Each condition.**
+    - Try each one once and tell me about any wrong matches.
+    - "N levels below what I wear" with N = 10, on rings, trinkets, a two-hander and an empty slot.
+    - "Armour I can't wear" on a low-level hunter or shaman.
+    - The Coffers conditions are greyed.
+11. **The Items box.**
+    - Add an item by dragging, one by typing, and one by Shift-clicking from your bags and from chat. Tell me whether chat also got the link.
+    - "Keep 20" on a food stack: only the extra sells.
+    - Try Then: Keep only N.
+12. "Only these" characters with your main: the category doesn't apply on an alt.
+
+*Sold and buy-back*
+
+13. **Buying back.**
+    - Sell 15 items, then click the strip's Done line: Sold opens on This visit, with the right totals.
+    - The last 12 rows have Buy back, and the first 3 don't.
+    - Buy one back from our list, and use Buy back and Never sell on another.
+    - Buy one back from the vendor's own tab: Firesale suggests Never sell, and adds nothing by itself.
+    - HALO's right-click category sales show as "by hand (HALO)".
+    - Try every time span. `/reload` keeps the history.
+
+*Setup and What's new*
+
+14. `/firesale setup`: page 6's button opens the window.
+15. **What's new.**
+    - `/firesale whatsnew` and the options button open it in your DaylightUI style. Change the style with it and the window open: both repaint.
+    - Use the updater replay and `/reload`: it appears once after login. It waits for DaylightUI's windows and Autoloot's popup, and never shows in a fight.
+    - X brings it back next login; Done keeps it away.
+
+*Release checks*
+
+16. Loot something or run a scan with the window open: it refills. `/reload` keeps its position and tab.
+17. **The release check:** a full pass on a second character (fresh login, setup, 30+ items, Sold, buy-back).
+18. **Coffers section**, once the Coffers release with EmberSoulCoffersAPI v1 is installed:
+    - "needs EmberSoul Coffers" is gone.
+    - Always sell agrees with Coffers' tooltip, and "Wait: market low" and every Compare with choice work.
+    - The recipe and shopping-list protections keep the right items, and the Coffers conditions match.
+    - The disenchant pointer names the right character.
+    - Coffers' ledger shows vendor sales with their items, and nothing is counted twice.
+
+**Needs from you:**
+- your 1A report, including every fallback that was taken;
+- the What's new banner from the EmberSoul flame;
+- approval of the first What's new cards, which I draft;
+- approval of `CurseForge.md` and the changelog;
+- the first public version number (0.1.0 or 1.0.0).
+
+**If the banner isn't ready,** What's new moves to chunk 2 as a whole: the popup, the reopen button, `/firesale whatsnew`, the updater replay and its test. It doesn't ship with a worse banner, and chunk 2 is the first release updaters would see it in anyway. The question popup doesn't need the banner.
+
+### 14.4 Chunk 2: with Coffers
+
+Needs 1B confirmed in game, the Coffers release with API v1 (with 1B's Coffers section confirmed), and the Coffers chat's new calls.
+
+**Builds (§9, chunk 2):**
+- came back from the auction house twice → vendor it;
+- price drift chips;
+- the To-auction list at the auction house, and Coffers' "ready to post" row;
+- Coffers' Sell tab skipping what Firesale vendors. For this, Firesale publishes a small read-only public table, a new global that needs your OK;
+- vendor bargain badges, kept clear of HALO's corner and its hidden tiles;
+- **restock by one click**, counting your bags at the click so nothing is bought twice beside HALO's "buy missing materials". Buying when the vendor opens only if its test passes, off by default, with a gold ceiling;
+- keep N across all characters, keep N free bag slots, and the bags-full note with no delete button;
+- sharing rule sets as text, with a preview and read as plain data;
+- the first real What's new, for 0.2.0.
+
+The vendor's item list is read with `C_MerchantFrame.GetItemInfo` (the Mainline call; the old `GetMerchantItemInfo` is probably gone in this client).
+
+**Files:** `Extras/Returned.lua`, `Extras/Drift.lua`, `Extras/AuctionList.lua`, `Extras/Bargains.lua`, `Extras/Restock.lua`, `Extras/BagSpace.lua`, `Share.lua` and `PublicAPI.lua`, plus changes elsewhere. The saved table moves to version 2, migrated without losing anything.
+
+**Tests:**
+
+| Test | Fallback if it fails |
+|---|---|
+| Restock buys on our button's click with no blocked-action error | open the vendor's page at the item, with the amount to buy shown |
+| Buying when the vendor opens, from a timer, stops at the ceiling | the option doesn't ship |
+| Bargain badges land on the right tiles and follow when tiles are reused | the bargain shows in our tooltip line only |
+| The came-back-twice count matches what really expired | the setting ships off, marked "not reliable yet" |
+| Coffers' Sell tab asks Firesale without slowing down | Coffers caches our answer per visit |
+| A long exported rule set pastes back in whole | split the export into numbered parts |
+
+**What to try in game** (12 steps):
+1. What's new shows the 0.2.0 cards once.
+2. An item whose auction expired twice switches to To vendor.
+3. A drift chip moves an item in one click.
+4. At the auction house, the To-auction list and Coffers' row agree, and Coffers' Sell tab skips what we vendor. With Firesale disabled, that Coffers option is greyed.
+5. Bargain badges show at several vendors.
+6. Restock buys exactly the shortfall, once.
+7. If it shipped, buying when the vendor opens stops at the ceiling.
+8. An alt's stock counts toward keep N.
+9. Keep N free slots vendors until that many are free.
+10. The bags-full note names the right items.
+11. Export, import, and a broken paste being refused.
+12. `/reload` after upgrading: all version 1 data is still there.
+
+### 14.5 Chunk 3: only if you want it
+
+Mail items to an alt (attached only; you press Send), bank deposits, and stack splitting for keep N. All three are unverified in Forever and each is tested on its own: attaching from a timer, deposits with no taint, and a split that leaves nothing on the cursor. Their fallbacks are one click per item, the feature not shipping, and whole stacks only. One-click delete stays out (decision 16).
+
+### 14.6 Decisions for these chunks (settled 2027-01-01)
+
+1. **Manual Sell junk buttons:** DaylightUI's vendor-window and bags-window buttons sell by Firesale's rules while Firesale sells junk, through our fail-safe wrapper (DaylightUI gets them back if Firesale turns itself off). The game's own "Sell All Junk" is greyed while it would sell something Firesale keeps (§12).
+2. **HALO's junk and the protections:** the default protections (Rare and better, recipes, shopping list, appearance) also cover items another plugin's filter puts in DaylightUI's Junk category. Only your own junk pins beat them (§6 step 3).
+3. **Who sells junk and who repairs** are saved in Firesale's own account-wide table, so a DaylightUI profile switch never changes them. The setup guide's pages 1-2 keep their own draft until Finish (§10, §14.2).
+4. **Protections:** always on: no vendor price, refundable, trade timer, quest item. Switchable, and a mark can't beat them while on: equipment sets, skipped bags. A switch that marks beat: respect DaylightUI locks. Keep rules that marks beat: Rare and better, recipes, shopping list, appearance (§6, §10).
+5. **Scrap2 isn't supported** alongside Firesale (Nick: "i dont intend to have them be compatible"). It's off the known-addons list, there's no Scrap2 question or test step, and nothing of Scrap2's is read at runtime. Only the safety net would notice it (§12).
+6. **Bag markers** sit top left by default (§14.2).
+
+Still open, later: the banner art (before 1B) · 0.1.0 or 1.0.0 (at the 1B release) · Firesale's public table for Coffers (before chunk 2) · whether chunk 3 happens (after chunk 2).
 
 ## 15. Ruled out, and why
 
@@ -381,7 +784,7 @@ In-game tests inside this chunk, each with its fallback:
 8. **Always sell:** Coffers' advice by default; your own margin once you set one.
 9. **No recent price:** keep until priced; greys and items that can't be auctioned vendor.
 10. **Rare and better:** protected unless named.
-11. **Scrap2 loaded:** no longer a silent pause; asked as part of §12.
+11. **Scrap2 loaded:** not supported alongside Firesale (2027-01-01); it isn't on the known-addons list (§12).
 12. **DaylightUI's bags module:** optional; without it no bag markers, and one line says so.
 13. **DaylightUI's junk marks and locks:** read and respected, but Firesale naming the exact item overrides them.
 14. **Coffers' Sell tab skip and "ready to post" row:** yes, chunk 2, a Coffers option that needs Firesale installed.
@@ -390,5 +793,6 @@ In-game tests inside this chunk, each with its fallback:
 17. **Chat line at vendor close:** on, switchable.
 18. **What's new:** our own popup in DaylightUI's look.
 19. **Setup closed with X:** use the defaults.
+20-25. **Settled 2027-01-01 with the build chunks:** the manual Sell junk buttons, HALO's junk and the protections, where who-sells and who-repairs live, which protections switch off, Scrap2 not supported, the marker corner (§14.6).
 
-**Still open before building:** DaylightUI's manual "Sell junk" buttons (§12) · Glowey's addons, only if Glowey gives permission (§12) · banner art for What's new (from the EmberSoul logo; Nick's brand art) · the build chunk list, once §12 is reviewed.
+**Still open before building:** Glowey's addons, only if Glowey gives permission (§12) · banner art for What's new (from the EmberSoul logo; Nick's brand art, needed before 1B).
