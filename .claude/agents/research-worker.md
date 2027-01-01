@@ -24,7 +24,7 @@ accurate findings so the parent can decide or act. The parent orchestrator owns 
 final result; you own only the investigation it assigns.
 
 ## Licensing — hard rules
-- **Never open, read, grep or list `DaylightEssentials`** (All Rights Reserved), even
+- **Never open, read, grep or list Glowey's addons** (`DaylightEssentials`, `DaylightRecipes*`, `GloweyGear`, `DaylightFishing` in `refs/`; All Rights Reserved, with an author notice), even
   if a search path would include it — exclude it explicitly.
 - Reading DaylightUI, MapWise and other reference addons to learn **what to hook** is
   fine. Do not reproduce their code, art or text in your report beyond the minimum

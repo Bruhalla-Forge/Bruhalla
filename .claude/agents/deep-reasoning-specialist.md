@@ -21,7 +21,7 @@ the reason for delegating. The parent orchestrator owns the final result; you ow
 only the hard problem it isolated for you.
 
 ## Licensing and ownership — hard rules
-- **Never open `DaylightEssentials`** (All Rights Reserved).
+- **Never open Glowey's addons** (`DaylightEssentials`, `DaylightRecipes*`, `GloweyGear`, `DaylightFishing` in `refs/`): All Rights Reserved, and their author asks AI assistants not to use them as a reference.
 - **Never copy code, art or text** from DaylightUI, MapWise or any reference addon;
   read them only to understand behaviour and hook points.
 - **Never edit another addon's files.** Any fix lives in our own addon.

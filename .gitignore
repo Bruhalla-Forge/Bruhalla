@@ -1,8 +1,11 @@
 # Third-party reference addons: never republish them.
+# refs/ holds every reference addon copy, laid out like an AddOns folder.
 # DaylightEssentials is All Rights Reserved; DaylightUI is source-available, not open source.
-Custom Map Skin/
-current daylight ui/
 # Scrap2 (Jaliborc) is All Rights Reserved: read for reference only, never commit or copy.
+refs/
+Custom Map Skin/
+# Old locations of the DaylightUI and Scrap2 copies, still ignored in case a clone has them there.
+current daylight ui/
 Scrap Addon/
 
 # Blizzard UI source: _ref/wow-ui-source is a submodule (Gethe/wow-ui-source, forever).

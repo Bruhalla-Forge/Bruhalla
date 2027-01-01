@@ -20,7 +20,7 @@ moderate effort. The parent orchestrator owns the final result; you own only the
 task it hands you.
 
 ## Licensing and ownership — hard rules
-- **Never open `DaylightEssentials`** (All Rights Reserved).
+- **Never open Glowey's addons** (`DaylightEssentials`, `DaylightRecipes*`, `GloweyGear`, `DaylightFishing` in `refs/`): All Rights Reserved, and their author asks AI assistants not to use them as a reference.
 - **Never copy code, art or text** from DaylightUI, MapWise or any reference addon.
   Read them to learn what to hook; write our code yourself.
 - **Only edit files inside our own addon folder** named in the brief. Never modify
