@@ -122,7 +122,7 @@ One function decides every item, and the seller, the preview, the bag markers an
 
 **Categories at the start:** Never sell, Always sell, Sell to vendor, Junk (greys). Only Junk is on and filled; the rest start empty. Your own categories: a name, a colour, an action, on/off.
 
-**Protections that start on, as visible Keep rules** (switch any off): Rare and better, unless a rule or mark names the item · used in one of your known recipes (Coffers; vendor reagents and dusts included) · on your shopping list (Coffers; keeps up to what the list still needs, accepted alternatives included, and everything of an item you added by hand) · appearance not collected yet (if the game answers it reliably in Forever, see tests).
+**Protections that start on, as visible Keep rules** (switch any off): Rare and better, unless a rule or mark names the item · used in one of your known recipes (Coffers; vendor reagents and dusts included) · on your shopping list (Coffers; keeps up to what the list still needs, accepted alternatives included, and everything of an item you added by hand) · appearance not collected yet, white and better only: grey gear still sells as junk (§14.6 decision 7; if the game answers it reliably in Forever, see tests).
 
 **Conditions:**
 
@@ -763,6 +763,13 @@ Mail items to an alt (attached only; you press Send), bank deposits, and stack s
 4. **Protections:** always on: no vendor price, refundable, trade timer, quest item. Switchable, and a mark can't beat them while on: equipment sets, skipped bags. A switch that marks beat: respect DaylightUI locks. Keep rules that marks beat: Rare and better, recipes, shopping list, appearance (§6, §10).
 5. **Scrap2 isn't supported** alongside Firesale (Nick: "i dont intend to have them be compatible"). It's off the known-addons list, there's no Scrap2 question or test step, and nothing of Scrap2's is read at runtime. Only the safety net would notice it (§12).
 6. **Bag markers** sit top left by default (§14.2).
+
+Settled at the 1A handover (Nick 2027-01-01, "go with your suggestions"):
+
+7. **Grey gear and appearances:** the "appearance not collected" protection covers white and better only. Grey gear sells with the other greys, whether it reaches Firesale through DaylightUI's Junk category or through Junk (greys).
+8. **DaylightUI's ItemTree keeps** are always kept, as DaylightUI's own seller keeps them, whatever the "Respect DaylightUI locks" switch says. A mark (Always sell) still beats them.
+9. **When the addon you chose for a job goes away:** if it isn't loaded at login, Firesale takes the job back, with one chat line. If it's loaded but its own switches for that job are all off, your choice stays, and the Selling page and the strip say that nothing sells automatically (Sell still works by hand).
+10. **Price too old (§6, Always sell):** a price older than the limit counts as none only where it would keep the item: To auction or Wait become Needs a price; a Vendor answer still sells. This is how the 2027-01-01 "scan age, keep-side only" answer is built.
 
 Still open, later: the banner art (before 1B) · 0.1.0 or 1.0.0 (at the 1B release) · Firesale's public table for Coffers (before chunk 2) · whether chunk 3 happens (after chunk 2).
 
