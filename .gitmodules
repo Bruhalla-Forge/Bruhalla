@@ -15,3 +15,7 @@
 	path = EmberSoul_Coffers_Daylight
 	url = ../embersoul_coffers_daylightui_plugin.git
 	branch = main
+[submodule "EmberSoul_Firesale_Daylight"]
+	path = EmberSoul_Firesale_Daylight
+	url = ../Embersoul-Firesale-DaylightUI-Plugin.git
+	branch = main
